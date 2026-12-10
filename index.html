@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Logbook & Dashboard Dai Pengabdian</title>
+  <title>Logbook, Kuesioner & Dashboard Dai Pengabdian — DDII</title>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Amiri untuk aksen Islami -->
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri untuk aksen Islami & Kaligrafi -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,10 +25,10 @@
             arabic: ['"Amiri"', 'serif'],
           },
           colors: {
-            emeraldDeep: '#064E3B',
-            tealIslamic: '#0F766E',
-            goldAccent: '#D97706',
-            creamBg: '#FDFBF7',
+            emeraldDeep: '#0f5132',
+            emeraldMid: '#157347',
+            goldAccent: '#d4a017',
+            creamBg: '#faf8f2',
           }
         }
       }
@@ -37,18 +37,19 @@
 
   <style>
     body {
-      background-color: #FDFBF7;
-      color: #1E293B;
+      background-color: #faf8f2;
+      color: #1e293b;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     /* Pola Geometris Islami Halus untuk Header */
     .islamic-pattern {
-      background-color: #064E3B;
-      background-image: radial-gradient(rgba(217, 119, 6, 0.16) 1.5px, transparent 1.5px),
-                        radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, #064E3B 1.5px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+      background-color: #0f5132;
+      background-image:
+        radial-gradient(rgba(212, 160, 23, 0.18) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, #0f5132 1.5px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
     }
 
     /* Kustomisasi Scrollbar */
@@ -57,14 +58,14 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #F1F5F9;
+      background: #f1f5f9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
+      background: #94a3b8;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #0F766E;
+      background: #157347;
     }
 
     /* Animasi Transisi Halus */
@@ -75,6 +76,15 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Styling Radio Skala Likert 1-5 */
+    .likert-radio:checked + .likert-pill {
+      background-color: #0f5132;
+      color: #ffffff;
+      border-color: #0f5132;
+      box-shadow: 0 2px 6px rgba(15, 81, 50, 0.28);
+      transform: scale(1.05);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -82,26 +92,75 @@
   <!-- Toast Notification (Pengganti alert) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- HEADER ISLAMI -->
-  <header class="islamic-pattern text-white shadow-lg border-b-4 border-amber-500">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <!-- ===================================================================== -->
+  <!-- HEADER ISLAMI + LOGO DEWAN DA'WAH ISLAMIYAH INDONESIA (DDII)          -->
+  <!-- ===================================================================== -->
+  <header class="islamic-pattern text-white shadow-lg border-b-4 border-[#d4a017]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <p class="font-arabic text-amber-300 text-lg sm:text-xl tracking-wide mb-1">
-            اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَا تُهُ
-          </p>
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xl shrink-0">
-              <i class="fa-solid fa-mosque"></i>
-            </div>
-            <div>
-              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                Logbook & Dashboard Dai Pengabdian
-              </h1>
-              <p class="text-emerald-100/85 text-xs sm:text-sm mt-0.5">
-                Sistem Pelaporan Lapangan, Pemetaan Wilayah Binaan & Monitoring Dakwah
-              </p>
-            </div>
+        <div class="flex items-center gap-3.5 sm:gap-5">
+          <!-- LOGO SVG DEWAN DA'WAH ISLAMIYAH INDONESIA -->
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-xl border-2 border-[#d4a017] shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Dewan Da'wah Islamiyah Indonesia">
+              <defs>
+                <!-- Path melingkar atas untuk DEWAN DA'WAH ISLAMIYAH -->
+                <path id="ddii-top-arc" d="M 38,100 A 62,62 0 1,1 162,100" />
+                <!-- Path melingkar bawah untuk INDONESIA -->
+                <path id="ddii-bottom-arc" d="M 42,112 A 60,60 0 0,0 158,112" />
+              </defs>
+
+              <!-- Lingkaran Dasar Emas/Kuning Bulan Sabit -->
+              <circle cx="100" cy="100" r="96" fill="#F2C200" stroke="#008C45" stroke-width="2.5" />
+
+              <!-- Lingkaran Hijau Zamrud (Digeser sedikit ke atas membentuk bulan sabit kuning di bawah) -->
+              <circle cx="100" cy="84" r="78" fill="#008C45" />
+
+              <!-- Bintang Segi Delapan Putih (Rub el Hizb) -->
+              <g transform="translate(100, 84)">
+                <rect x="-46" y="-46" width="92" height="92" fill="#FFFFFF" />
+                <rect x="-46" y="-46" width="92" height="92" fill="#FFFFFF" transform="rotate(45)" />
+              </g>
+
+              <!-- Lingkaran Tipis Hijau di Tengah Bintang -->
+              <circle cx="100" cy="84" r="41" fill="none" stroke="#008C45" stroke-width="1.5" />
+
+              <!-- Teks Melingkar Atas: DEWAN DA'WAH ISLAMIYAH -->
+              <text fill="#008C45" font-size="9.2" font-weight="800" font-family="Plus Jakarta Sans, Arial, sans-serif" letter-spacing="0.9">
+                <textPath href="#ddii-top-arc" startOffset="50%" text-anchor="middle">
+                  DEWAN DA'WAH ISLAMIYAH
+                </textPath>
+              </text>
+
+              <!-- Titik Hias Kiri & Kanan -->
+              <circle cx="48" cy="96" r="3" fill="#008C45" />
+              <circle cx="152" cy="96" r="3" fill="#008C45" />
+
+              <!-- Kaligrafi Arab Tengah: المجلس الأعلى الإندونيسي للدعوة الإسلامية -->
+              <g fill="#008C45" text-anchor="middle" font-family="Amiri, serif" font-weight="700">
+                <text x="100" y="70" font-size="15.5">المجلس الأعلى</text>
+                <text x="100" y="88" font-size="15">الإندونيسي للدعوة</text>
+                <text x="100" y="106" font-size="16">الإسلامية</text>
+              </g>
+
+              <!-- Teks Melingkar Bawah: INDONESIA -->
+              <text fill="#008C45" font-size="10" font-weight="800" font-family="Plus Jakarta Sans, Arial, sans-serif" letter-spacing="2">
+                <textPath href="#ddii-bottom-arc" startOffset="50%" text-anchor="middle">
+                  INDONESIA
+                </textPath>
+              </text>
+            </svg>
+          </div>
+
+          <div>
+            <p class="font-arabic text-amber-300 text-base sm:text-xl tracking-wide mb-0.5">
+              اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَا تُهُ
+            </p>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
+              Logbook & Kuesioner Dai Pengabdian
+            </h1>
+            <p class="text-emerald-100/90 text-xs sm:text-sm mt-0.5">
+              Dewan Da'wah Islamiyah Indonesia (DDII) — Monitoring & Evaluasi Program Dakwah
+            </p>
           </div>
         </div>
 
@@ -117,266 +176,220 @@
     </div>
   </header>
 
-  <!-- NAVIGASI TAB UTAMA (Sesuai Referensi Gambar) -->
+  <!-- ===================================================================== -->
+  <!-- NAVIGASI 3 TAB UTAMA                                                  -->
+  <!-- ===================================================================== -->
   <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex flex-wrap items-center gap-2">
         <button
           id="tab-btn-input"
           onclick="switchTab('input')"
-          class="px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-emerald-900 hover:bg-emerald-50"
+          class="px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-[#0f5132] hover:bg-emerald-50"
         >
           <i class="fa-solid fa-pen-to-square"></i>
-          <span>Input Laporan (Dai)</span>
+          <span>Input Logbook (Dai)</span>
+        </button>
+
+        <button
+          id="tab-btn-kuesioner"
+          onclick="switchTab('kuesioner')"
+          class="px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-[#0f5132] hover:bg-emerald-50"
+        >
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span>Kuesioner Evaluasi (Dai)</span>
         </button>
 
         <button
           id="tab-btn-dashboard"
           onclick="switchTab('dashboard')"
-          class="px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-2 bg-[#134E4A] text-white shadow-md"
+          class="px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 bg-[#0f5132] text-white shadow-md"
         >
           <i class="fa-solid fa-chart-pie"></i>
           <span>Dashboard (Pengelola)</span>
         </button>
       </div>
 
-      <div class="text-xs text-slate-500 hidden sm:flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <div class="text-xs text-slate-500 hidden lg:flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
         <span>Data tersinkronisasi otomatis</span>
       </div>
     </div>
   </nav>
 
-  <!-- KONTEN UTAMA -->
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA                                                          -->
+  <!-- ===================================================================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
     <!-- =================================================================== -->
-    <!-- TAB 1: INPUT LAPORAN (DAI)                                          -->
+    <!-- TAB 1: INPUT LOGBOOK (DAI) — Tidak dihapus, tetap lengkap A - E     -->
     <!-- =================================================================== -->
     <section id="view-input" class="hidden fade-in">
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 mb-6">
         <div class="flex items-start gap-3.5 border-b border-slate-100 pb-4 mb-6">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center text-lg shrink-0 border border-emerald-200">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0f5132] flex items-center justify-center text-lg shrink-0 border border-emerald-200">
             <i class="fa-solid fa-book-quran"></i>
           </div>
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-emerald-950">Formulir Logbook Kegiatan Dai</h2>
+            <h2 class="text-lg sm:text-xl font-bold text-[#0f5132]">Formulir Logbook Kegiatan Dai</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Silakan lengkapi data laporan pengabdian Anda dengan jujur dan akurat. Hasil input akan langsung memperbarui Dashboard Pengelola.
+              Lengkapi laporan perkembangan lapangan dan profil wilayah binaan Anda. Hasil input langsung memperbarui Dashboard Pengelola.
             </p>
           </div>
         </div>
 
-        <form id="logbook-form" onsubmit="handleFormSubmit(event)" class="space-y-8">
+        <form id="logbook-form" onsubmit="handleLogbookSubmit(event)" class="space-y-8">
 
           <!-- BAGIAN A: IDENTITAS LOKASI PENEMPATAN -->
-          <div class="bg-[#FDFBF7] rounded-2xl border border-emerald-900/10 p-5 sm:p-6">
+          <div class="bg-[#faf8f2] rounded-2xl border border-[#0f5132]/15 p-5 sm:p-6">
             <div class="flex items-center gap-2.5 mb-5">
-              <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">A</span>
-              <h3 class="text-base sm:text-lg font-bold text-emerald-950">Identitas Lokasi Penempatan</h3>
+              <span class="w-7 h-7 rounded-lg bg-[#0f5132] text-white text-xs font-bold flex items-center justify-center">A</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#0f5132]">Identitas Lokasi Penempatan</h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Nama Dai -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">
                   Nama Dai <span class="text-rose-600">*</span>
                 </label>
-                <input
-                  type="text"
-                  id="namaDai"
-                  required
-                  placeholder="Contoh: Ust. Ahmad Fauzi / Ustadzah Susana"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
+                <input type="text" id="namaDai" required placeholder="Contoh: Ust. Ahmad Fauzi / Ustadzah Susana" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] focus:ring-2 focus:ring-[#157347]/20 outline-none" />
               </div>
 
-              <!-- Jenis Kelamin -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Jenis Kelamin</label>
                 <div class="grid grid-cols-2 gap-3">
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-teal-500 transition">
-                    <input type="radio" name="jenisKelamin" value="Laki-laki" checked class="accent-teal-700 w-4 h-4" />
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-[#157347] transition">
+                    <input type="radio" name="jenisKelamin" value="Laki-laki" checked class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm font-medium text-slate-700">Laki-laki</span>
                   </label>
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-teal-500 transition">
-                    <input type="radio" name="jenisKelamin" value="Perempuan" class="accent-teal-700 w-4 h-4" />
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-[#157347] transition">
+                    <input type="radio" name="jenisKelamin" value="Perempuan" class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm font-medium text-slate-700">Perempuan</span>
                   </label>
                 </div>
               </div>
 
-              <!-- Kluster Penempatan -->
               <div class="md:col-span-2">
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Kluster Penempatan (Bisa pilih lebih dari satu)</label>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kluster" value="Daerah 3T" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kluster" value="Daerah 3T" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Daerah 3T</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kluster" value="Unit lembaga DDII" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kluster" value="Unit lembaga DDII" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Unit lembaga DDII</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kluster" value="Pedesaan" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kluster" value="Pedesaan" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Pedesaan</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kluster" value="Perkotaan" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kluster" value="Perkotaan" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Perkotaan</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kluster" value="Pesantren" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kluster" value="Pesantren" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Pesantren</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kluster" value="Sekolah" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kluster" value="Sekolah" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Sekolah</span>
                   </label>
                 </div>
               </div>
 
-              <!-- Nama Wilayah / Kecamatan -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Wilayah / Kecamatan</label>
-                <input
-                  type="text"
-                  id="kecamatan"
-                  placeholder="Contoh: Bahodopi / Cikarang Barat"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
+                <input type="text" id="kecamatan" placeholder="Contoh: Bahodopi / Cikarang Barat" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
 
-              <!-- Kabupaten / Kota -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">
                   Kabupaten / Kota <span class="text-rose-600">*</span>
                 </label>
-                <input
-                  type="text"
-                  id="kabKota"
-                  required
-                  placeholder="Contoh: Morowali / Bekasi"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
+                <input type="text" id="kabKota" required placeholder="Contoh: Morowali / Bekasi" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
 
-              <!-- Provinsi -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Provinsi</label>
-                <input
-                  type="text"
-                  id="provinsi"
-                  placeholder="Contoh: Sulawesi Tengah / Jawa Barat"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
+                <input type="text" id="provinsi" placeholder="Contoh: Sulawesi Tengah / Jawa Barat" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
 
-              <!-- Tanggal Laporan -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">
                   Tanggal Laporan <span class="text-rose-600">*</span>
                 </label>
-                <input
-                  type="date"
-                  id="tanggalLaporan"
-                  required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
+                <input type="date" id="tanggalLaporan" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
 
-              <!-- Kegiatan Rutin -->
               <div class="md:col-span-2">
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Kegiatan Rutin</label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kegiatanRutin" value="Imam Masjid" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kegiatanRutin" value="Imam Masjid" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Imam Masjid</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kegiatanRutin" value="Mengajar majelis taklim" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kegiatanRutin" value="Mengajar majelis taklim" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Mengajar majelis taklim</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kegiatanRutin" value="Mengajar di lembaga pendidikan" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kegiatanRutin" value="Mengajar di lembaga pendidikan" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Mengajar di lembaga pendidikan</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:bg-emerald-50/40">
-                    <input type="checkbox" name="kegiatanRutin" value="Pendampingan sosial di masyarakat" class="accent-teal-700 w-4 h-4 rounded" />
+                    <input type="checkbox" name="kegiatanRutin" value="Pendampingan sosial di masyarakat" class="accent-[#0f5132] w-4 h-4 rounded" />
                     <span class="text-sm text-slate-700">Pendampingan sosial di masyarakat</span>
                   </label>
                 </div>
-                <input
-                  type="text"
-                  id="kegiatanLainnya"
-                  placeholder="Kegiatan rutin lainnya (jika ada, tulis di sini)..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
-              </div>
-
-              <!-- Rencana & Realisasi Kegiatan -->
-              <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
-                  Rencana Kegiatan di Awal Pengabdian (Jumlah)
-                </label>
-                <input
-                  type="number"
-                  id="rencanaKegiatan"
-                  min="0"
-                  value="0"
-                  required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
+                <input type="text" id="kegiatanLainnya" placeholder="Kegiatan rutin lainnya (jika ada, tulis di sini)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-[#157347] outline-none" />
               </div>
 
               <div>
-                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
-                  Realisasi Kegiatan di Akhir Program (Jumlah)
-                </label>
-                <input
-                  type="number"
-                  id="realisasiKegiatan"
-                  min="0"
-                  value="0"
-                  required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 outline-none"
-                />
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Rencana Kegiatan di Awal Pengabdian (Jumlah)</label>
+                <input type="number" id="rencanaKegiatan" min="0" value="0" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Realisasi Kegiatan di Akhir Program (Jumlah)</label>
+                <input type="number" id="realisasiKegiatan" min="0" value="0" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
             </div>
           </div>
 
           <!-- BAGIAN B: PROFIL WILAYAH BINAAN -->
-          <div class="bg-[#FDFBF7] rounded-2xl border border-emerald-900/10 p-5 sm:p-6">
+          <div class="bg-[#faf8f2] rounded-2xl border border-[#0f5132]/15 p-5 sm:p-6">
             <div class="flex items-center gap-2.5 mb-5">
-              <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">B</span>
-              <h3 class="text-base sm:text-lg font-bold text-emerald-950">Profil Wilayah Binaan</h3>
+              <span class="w-7 h-7 rounded-lg bg-[#0f5132] text-white text-xs font-bold flex items-center justify-center">B</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#0f5132]">Profil Wilayah Binaan</h3>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-5">
               <div>
                 <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Jumlah Penduduk Muslim (jiwa)</label>
-                <input type="number" id="pendudukMuslim" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 outline-none" />
+                <input type="number" id="pendudukMuslim" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
               <div>
                 <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Jumlah Penduduk Non-Muslim (jiwa)</label>
-                <input type="number" id="pendudukNonMuslim" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 outline-none" />
+                <input type="number" id="pendudukNonMuslim" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
               <div>
-                <label class="block text-xs sm:text-sm font-semibold text-emerald-800 mb-1.5">Jumlah Penduduk Di-Islamkan (jiwa)</label>
-                <input type="number" id="pendudukDiislamkan" min="0" value="0" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-semibold text-emerald-900 focus:border-teal-600 outline-none" />
+                <label class="block text-xs sm:text-sm font-semibold text-[#0f5132] mb-1.5">Jumlah Penduduk Di-Islamkan (jiwa)</label>
+                <input type="number" id="pendudukDiislamkan" min="0" value="0" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-semibold text-[#0f5132] focus:border-[#157347] outline-none" />
               </div>
               <div>
                 <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Jumlah Masjid Binaan</label>
-                <input type="number" id="masjidBinaan" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 outline-none" />
+                <input type="number" id="masjidBinaan" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
               <div>
                 <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Jumlah Majelis Taklim Binaan</label>
-                <input type="number" id="majelisTaklim" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 outline-none" />
+                <input type="number" id="majelisTaklim" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
               <div>
                 <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">Rata-rata Shaf Jamaah Sholat Wajib (7 hari)</label>
-                <input type="number" id="jumlahShaf" min="0" step="0.5" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 outline-none" />
+                <input type="number" id="jumlahShaf" min="0" step="0.5" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
               </div>
             </div>
 
@@ -386,42 +399,42 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
                   <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="kategoriJamaah" value="Anak-anak" class="accent-teal-700 w-4 h-4" />
+                    <input type="checkbox" name="kategoriJamaah" value="Anak-anak" class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm text-slate-700">Anak-anak</span>
                   </label>
                   <input type="number" id="jmlJamaahAnak" min="0" placeholder="Jml" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-xs text-right" />
                 </div>
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
                   <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="kategoriJamaah" value="Remaja" class="accent-teal-700 w-4 h-4" />
+                    <input type="checkbox" name="kategoriJamaah" value="Remaja" class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm text-slate-700">Remaja</span>
                   </label>
                   <input type="number" id="jmlJamaahRemaja" min="0" placeholder="Jml" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-xs text-right" />
                 </div>
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
                   <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="kategoriJamaah" value="Ibu-ibu" class="accent-teal-700 w-4 h-4" />
+                    <input type="checkbox" name="kategoriJamaah" value="Ibu-ibu" class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm text-slate-700">Ibu-ibu</span>
                   </label>
                   <input type="number" id="jmlJamaahIbu" min="0" placeholder="Jml" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-xs text-right" />
                 </div>
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
                   <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="kategoriJamaah" value="Bapak-bapak" class="accent-teal-700 w-4 h-4" />
+                    <input type="checkbox" name="kategoriJamaah" value="Bapak-bapak" class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm text-slate-700">Bapak-bapak</span>
                   </label>
                   <input type="number" id="jmlJamaahBapak" min="0" placeholder="Jml" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-xs text-right" />
                 </div>
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
                   <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="kategoriJamaah" value="Gabungan" class="accent-teal-700 w-4 h-4" />
+                    <input type="checkbox" name="kategoriJamaah" value="Gabungan" class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm text-slate-700">Gabungan</span>
                   </label>
                   <input type="number" id="jmlJamaahGabungan" min="0" placeholder="Jml" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-xs text-right" />
                 </div>
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white">
                   <label class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" name="kategoriJamaah" value="Lainnya" class="accent-teal-700 w-4 h-4" />
+                    <input type="checkbox" name="kategoriJamaah" value="Lainnya" class="accent-[#0f5132] w-4 h-4" />
                     <span class="text-sm text-slate-700">Lainnya/Lansia</span>
                   </label>
                   <input type="number" id="jmlJamaahLainnya" min="0" placeholder="Jml" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-xs text-right" />
@@ -469,141 +482,117 @@
               <label class="block text-sm font-semibold text-slate-700 mb-2">Aktivitas Potensial Masyarakat Secara Umum</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-2.5">
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                  <input type="checkbox" name="aktivitasMasyarakat" value="Petani" class="accent-teal-700 w-4 h-4" />
+                  <input type="checkbox" name="aktivitasMasyarakat" value="Petani" class="accent-[#0f5132] w-4 h-4" />
                   <span class="text-sm text-slate-700">Petani</span>
                 </label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                  <input type="checkbox" name="aktivitasMasyarakat" value="Pedagang" class="accent-teal-700 w-4 h-4" />
+                  <input type="checkbox" name="aktivitasMasyarakat" value="Pedagang" class="accent-[#0f5132] w-4 h-4" />
                   <span class="text-sm text-slate-700">Pedagang</span>
                 </label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                  <input type="checkbox" name="aktivitasMasyarakat" value="Nelayan" class="accent-teal-700 w-4 h-4" />
+                  <input type="checkbox" name="aktivitasMasyarakat" value="Nelayan" class="accent-[#0f5132] w-4 h-4" />
                   <span class="text-sm text-slate-700">Nelayan</span>
                 </label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                  <input type="checkbox" name="aktivitasMasyarakat" value="PNS" class="accent-teal-700 w-4 h-4" />
+                  <input type="checkbox" name="aktivitasMasyarakat" value="PNS" class="accent-[#0f5132] w-4 h-4" />
                   <span class="text-sm text-slate-700">PNS</span>
                 </label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                  <input type="checkbox" name="aktivitasMasyarakat" value="Karyawan Swasta" class="accent-teal-700 w-4 h-4" />
+                  <input type="checkbox" name="aktivitasMasyarakat" value="Karyawan Swasta" class="accent-[#0f5132] w-4 h-4" />
                   <span class="text-sm text-slate-700">Karyawan Swasta</span>
                 </label>
                 <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                  <input type="checkbox" name="aktivitasMasyarakat" value="Wiraswasta" class="accent-teal-700 w-4 h-4" />
+                  <input type="checkbox" name="aktivitasMasyarakat" value="Wiraswasta" class="accent-[#0f5132] w-4 h-4" />
                   <span class="text-sm text-slate-700">Wiraswasta</span>
                 </label>
               </div>
-              <input
-                type="text"
-                id="aktivitasLainnya"
-                placeholder="Aktivitas potensial lainnya (misal: Buruh tambang, Pengrajin)..."
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-teal-600 outline-none"
-              />
+              <input type="text" id="aktivitasLainnya" placeholder="Aktivitas potensial lainnya (misal: Buruh tambang, Pengrajin)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-[#157347] outline-none" />
             </div>
           </div>
 
           <!-- BAGIAN C: AKSESIBILITAS WILAYAH -->
-          <div class="bg-[#FDFBF7] rounded-2xl border border-emerald-900/10 p-5 sm:p-6">
+          <div class="bg-[#faf8f2] rounded-2xl border border-[#0f5132]/15 p-5 sm:p-6">
             <div class="flex items-center gap-2.5 mb-5">
-              <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">C</span>
-              <h3 class="text-base sm:text-lg font-bold text-emerald-950">Aksesibilitas Wilayah</h3>
+              <span class="w-7 h-7 rounded-lg bg-[#0f5132] text-white text-xs font-bold flex items-center justify-center">C</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#0f5132]">Aksesibilitas Wilayah</h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Akses Menuju Lokasi -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Akses Menuju Lokasi Dai</label>
                 <div class="grid grid-cols-3 gap-2 mb-2">
                   <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="aksesLokasi" value="Mudah" checked class="accent-teal-700" />
+                    <input type="radio" name="aksesLokasi" value="Mudah" checked class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Mudah</span>
                   </label>
                   <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="aksesLokasi" value="Sedang" class="accent-teal-700" />
+                    <input type="radio" name="aksesLokasi" value="Sedang" class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Sedang</span>
                   </label>
                   <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="aksesLokasi" value="Sulit" class="accent-teal-700" />
+                    <input type="radio" name="aksesLokasi" value="Sulit" class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Sulit</span>
                   </label>
                 </div>
-                <input
-                  type="text"
-                  id="catatanAkses"
-                  placeholder="Catatan akses jalan (misal: jalan berbatu saat hujan)..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-teal-600 outline-none"
-                />
+                <input type="text" id="catatanAkses" placeholder="Catatan akses jalan (misal: jalan berbatu saat hujan)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-[#157347] outline-none" />
               </div>
 
-              <!-- Moda Transportasi Utama -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Moda Transportasi Utama</label>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
                   <label class="flex items-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="transportasi" value="Motor" class="accent-teal-700" />
+                    <input type="checkbox" name="transportasi" value="Motor" class="accent-[#0f5132]" />
                     <span class="text-sm">Motor</span>
                   </label>
                   <label class="flex items-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="transportasi" value="Mobil" class="accent-teal-700" />
+                    <input type="checkbox" name="transportasi" value="Mobil" class="accent-[#0f5132]" />
                     <span class="text-sm">Mobil</span>
                   </label>
                   <label class="flex items-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="transportasi" value="Jalan kaki" class="accent-teal-700" />
+                    <input type="checkbox" name="transportasi" value="Jalan kaki" class="accent-[#0f5132]" />
                     <span class="text-sm">Jalan kaki</span>
                   </label>
                   <label class="flex items-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="transportasi" value="Kapal" class="accent-teal-700" />
+                    <input type="checkbox" name="transportasi" value="Kapal" class="accent-[#0f5132]" />
                     <span class="text-sm">Kapal</span>
                   </label>
                 </div>
-                <input
-                  type="text"
-                  id="transportasiLainnya"
-                  placeholder="Moda transportasi lainnya..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-teal-600 outline-none"
-                />
+                <input type="text" id="transportasiLainnya" placeholder="Moda transportasi lainnya..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-[#157347] outline-none" />
               </div>
 
-              <!-- Ketersediaan Sinyal -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Ketersediaan Sinyal Komunikasi</label>
                 <div class="grid grid-cols-3 gap-2 mb-2">
                   <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="sinyal" value="Kuat" checked class="accent-teal-700" />
+                    <input type="radio" name="sinyal" value="Kuat" checked class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Kuat</span>
                   </label>
                   <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="sinyal" value="Lemah" class="accent-teal-700" />
+                    <input type="radio" name="sinyal" value="Lemah" class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Lemah</span>
                   </label>
                   <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="sinyal" value="Tidak Ada" class="accent-teal-700" />
+                    <input type="radio" name="sinyal" value="Tidak Ada" class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Tidak Ada</span>
                   </label>
                 </div>
-                <input
-                  type="text"
-                  id="jaringanOperator"
-                  placeholder="Nama jaringan/operator (misal: Telkomsel 4G)..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-teal-600 outline-none"
-                />
+                <input type="text" id="jaringanOperator" placeholder="Nama jaringan/operator (misal: Telkomsel 4G)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-[#157347] outline-none" />
               </div>
 
-              <!-- Akses Listrik & Air Bersih -->
               <div class="space-y-3">
                 <div>
                   <label class="block text-sm font-semibold text-slate-700 mb-1.5">Akses Listrik</label>
                   <div class="grid grid-cols-3 gap-2">
                     <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
-                      <input type="radio" name="listrik" value="Ada 24 jam" checked class="accent-teal-700" />
+                      <input type="radio" name="listrik" value="Ada 24 jam" checked class="accent-[#0f5132]" />
                       <span>Ada 24 jam</span>
                     </label>
                     <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
-                      <input type="radio" name="listrik" value="Ada terbatas" class="accent-teal-700" />
+                      <input type="radio" name="listrik" value="Ada terbatas" class="accent-[#0f5132]" />
                       <span>Ada terbatas</span>
                     </label>
                     <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
-                      <input type="radio" name="listrik" value="Tidak ada" class="accent-teal-700" />
+                      <input type="radio" name="listrik" value="Tidak ada" class="accent-[#0f5132]" />
                       <span>Tidak ada</span>
                     </label>
                   </div>
@@ -613,15 +602,15 @@
                   <label class="block text-sm font-semibold text-slate-700 mb-1.5">Akses Air Bersih</label>
                   <div class="grid grid-cols-3 gap-2">
                     <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
-                      <input type="radio" name="airBersih" value="Lancar" checked class="accent-teal-700" />
+                      <input type="radio" name="airBersih" value="Lancar" checked class="accent-[#0f5132]" />
                       <span>Lancar</span>
                     </label>
                     <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
-                      <input type="radio" name="airBersih" value="Terbatas" class="accent-teal-700" />
+                      <input type="radio" name="airBersih" value="Terbatas" class="accent-[#0f5132]" />
                       <span>Terbatas</span>
                     </label>
                     <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs sm:text-sm">
-                      <input type="radio" name="airBersih" value="Tidak tersedia" class="accent-teal-700" />
+                      <input type="radio" name="airBersih" value="Tidak tersedia" class="accent-[#0f5132]" />
                       <span>Tidak tersedia</span>
                     </label>
                   </div>
@@ -631,58 +620,51 @@
           </div>
 
           <!-- BAGIAN D: DUKUNGAN SOSIAL DAN LEMBAGA -->
-          <div class="bg-[#FDFBF7] rounded-2xl border border-emerald-900/10 p-5 sm:p-6">
+          <div class="bg-[#faf8f2] rounded-2xl border border-[#0f5132]/15 p-5 sm:p-6">
             <div class="flex items-center gap-2.5 mb-5">
-              <span class="w-7 h-7 rounded-lg bg-emerald-800 text-white text-xs font-bold flex items-center justify-center">D</span>
-              <h3 class="text-base sm:text-lg font-bold text-emerald-950">Dukungan Sosial dan Lembaga</h3>
+              <span class="w-7 h-7 rounded-lg bg-[#0f5132] text-white text-xs font-bold flex items-center justify-center">D</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#0f5132]">Dukungan Sosial dan Lembaga</h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Tokoh Lokal -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Apakah ada tokoh lokal yang siap mendampingi dai?</label>
                 <div class="grid grid-cols-2 gap-3 mb-2.5">
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="tokohLokalAda" value="Ya" onchange="toggleTokohInput(true)" class="accent-teal-700" />
+                    <input type="radio" name="tokohLokalAda" value="Ya" onchange="toggleTokohInput(true)" class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Ya, ada</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="tokohLokalAda" value="Tidak" checked onchange="toggleTokohInput(false)" class="accent-teal-700" />
+                    <input type="radio" name="tokohLokalAda" value="Tidak" checked onchange="toggleTokohInput(false)" class="accent-[#0f5132]" />
                     <span class="text-sm font-medium">Tidak ada</span>
                   </label>
                 </div>
                 <div id="tokoh-detail-box" class="hidden">
-                  <input
-                    type="text"
-                    id="tokohLokalDetail"
-                    placeholder="Sebutkan nama tokoh dan perannya (misal: H. Sulaiman - Ketua DKM)..."
-                    class="w-full rounded-xl border border-teal-400 bg-white px-3.5 py-2 text-sm focus:border-teal-600 outline-none"
-                  />
+                  <input type="text" id="tokohLokalDetail" placeholder="Sebutkan nama tokoh dan perannya (misal: H. Sulaiman - Ketua DKM)..." class="w-full rounded-xl border border-[#157347] bg-white px-3.5 py-2 text-sm outline-none" />
                 </div>
               </div>
 
-              <!-- Lembaga Lokal Kolaborasi -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Lembaga lokal yang bisa diajak kolaborasi</label>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="lembagaKolaborasi" value="DKM" class="accent-teal-700" />
+                    <input type="checkbox" name="lembagaKolaborasi" value="DKM" class="accent-[#0f5132]" />
                     <span class="text-sm">DKM</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="lembagaKolaborasi" value="Karang Taruna" class="accent-teal-700" />
+                    <input type="checkbox" name="lembagaKolaborasi" value="Karang Taruna" class="accent-[#0f5132]" />
                     <span class="text-sm">Karang Taruna</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="lembagaKolaborasi" value="Majelis Taklim" class="accent-teal-700" />
+                    <input type="checkbox" name="lembagaKolaborasi" value="Majelis Taklim" class="accent-[#0f5132]" />
                     <span class="text-sm">Majelis Taklim</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="lembagaKolaborasi" value="Ponpes" class="accent-teal-700" />
+                    <input type="checkbox" name="lembagaKolaborasi" value="Ponpes" class="accent-[#0f5132]" />
                     <span class="text-sm">Ponpes</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="checkbox" name="lembagaKolaborasi" value="Tidak ada" class="accent-teal-700" />
+                    <input type="checkbox" name="lembagaKolaborasi" value="Tidak ada" class="accent-[#0f5132]" />
                     <span class="text-sm">Tidak ada</span>
                   </label>
                 </div>
@@ -691,20 +673,19 @@
           </div>
 
           <!-- BAGIAN E: KENDALA DAN CATATAN -->
-          <div class="bg-[#FDFBF7] rounded-2xl border border-emerald-900/10 p-5 sm:p-6">
+          <div class="bg-[#faf8f2] rounded-2xl border border-[#0f5132]/15 p-5 sm:p-6">
             <div class="flex items-center gap-2.5 mb-5">
-              <span class="w-7 h-7 rounded-lg bg-amber-600 text-white text-xs font-bold flex items-center justify-center">E</span>
-              <h3 class="text-base sm:text-lg font-bold text-emerald-950">Kendala dan Catatan Evaluasi</h3>
+              <span class="w-7 h-7 rounded-lg bg-[#d4a017] text-white text-xs font-bold flex items-center justify-center">E</span>
+              <h3 class="text-base sm:text-lg font-bold text-[#0f5132]">Kendala dan Catatan Evaluasi</h3>
             </div>
 
             <div class="space-y-4">
-              <!-- Kategori Kendala -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Kategori Kendala di Lapangan</label>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="kategoriKendala" value="Tidak ada kendala" checked class="accent-teal-700" />
-                    <span class="text-sm font-medium text-emerald-800">Tidak ada kendala</span>
+                    <input type="radio" name="kategoriKendala" value="Tidak ada kendala" checked class="accent-[#0f5132]" />
+                    <span class="text-sm font-medium text-[#0f5132]">Tidak ada kendala</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
                     <input type="radio" name="kategoriKendala" value="Teknis" class="accent-rose-600" />
@@ -729,23 +710,16 @@
                 </div>
               </div>
 
-              <!-- Catatan Kendala -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Uraian / Catatan Kendala</label>
-                <textarea
-                  id="catatanKendala"
-                  rows="2"
-                  placeholder="Jelaskan kendala yang dihadapi jika ada (misal: Akses ke lokasi sulit apalagi kalau musim hujan)..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 outline-none"
-                ></textarea>
+                <textarea id="catatanKendala" rows="2" placeholder="Jelaskan kendala yang dihadapi jika ada..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none"></textarea>
               </div>
 
-              <!-- Status Tindak Lanjut Kendala -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">Status Tindak Lanjut Kendala</label>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
-                    <input type="radio" name="statusKendala" value="Tidak ada kendala" checked class="accent-teal-700" />
+                    <input type="radio" name="statusKendala" value="Tidak ada kendala" checked class="accent-[#0f5132]" />
                     <span class="text-xs sm:text-sm">Tidak ada kendala</span>
                   </label>
                   <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer">
@@ -763,33 +737,20 @@
                 </div>
               </div>
 
-              <!-- Catatan Evaluasi Secara Umum -->
               <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-1.5">Catatan / Evaluasi Secara Umum</label>
-                <textarea
-                  id="catatanUmum"
-                  rows="2"
-                  placeholder="Tuliskan perkembangan dakwah, respon jamaah, atau kebutuhan dukungan ke depan..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-teal-600 outline-none"
-                ></textarea>
+                <textarea id="catatanUmum" rows="2" placeholder="Tuliskan perkembangan dakwah, respon jamaah, atau kebutuhan dukungan ke depan..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none"></textarea>
               </div>
             </div>
           </div>
 
-          <!-- TOMBOL KIRIM LAPORAN -->
           <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
-            <button
-              type="reset"
-              class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-100 transition"
-            >
+            <button type="reset" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-100 transition">
               Bersihkan Form
             </button>
-            <button
-              type="submit"
-              class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#0F766E] hover:from-[#043927] hover:to-[#0D625B] text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2"
-            >
+            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-[#0f5132] to-[#157347] hover:from-[#0a3a23] hover:to-[#115e3a] text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-paper-plane"></i>
-              <span>Simpan & Kirim Laporan ke Dashboard</span>
+              <span>Simpan & Kirim Logbook ke Dashboard</span>
             </button>
           </div>
         </form>
@@ -797,171 +758,407 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 2: DASHBOARD (PENGELOLA) — Sesuai Gambar Referensi 1 & 2        -->
+    <!-- TAB 2: KUESIONER EVALUASI (DAI) — 39 Indikator · 78 Butir Pernyataan -->
     <!-- =================================================================== -->
-    <section id="view-dashboard" class="space-y-6 fade-in">
-
-      <!-- 1. BARIS ATAS: 4 KARTU STATISTIK UTAMA -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-teal-500/40 transition">
-          <div id="stat-dai-melapor" class="text-3xl sm:text-4xl font-extrabold text-[#134E4A]">0</div>
-          <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Dai Melapor</div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-teal-500/40 transition">
-          <div id="stat-kegiatan-bulan" class="text-3xl sm:text-4xl font-extrabold text-[#134E4A]">0/0</div>
-          <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Kegiatan Bulan Ini</div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-teal-500/40 transition">
-          <div id="stat-capaian-rencana" class="text-3xl sm:text-4xl font-extrabold text-[#134E4A]">0%</div>
-          <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Capaian Rencana</div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-rose-400/50 transition">
-          <div id="stat-kendala-terbuka" class="text-3xl sm:text-4xl font-extrabold text-[#DC2626]">0</div>
-          <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Kendala Terbuka</div>
-        </div>
-      </div>
-
-      <!-- 2. PROFIL WILAYAH BINAAN + KEMAMPUAN QUR'AN + KATEGORI JAMA'AH -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
-        <!-- Header Card + Tombol Unduh CSV -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div class="flex items-center gap-2.5">
-            <span class="text-xl">🕌</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#134E4A]">
-              Profil Wilayah Binaan (akumulasi, data terbaru per Dai)
-            </h2>
+    <section id="view-kuesioner" class="hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 mb-6">
+        <!-- Header Kuesioner -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-[#d4a017] flex items-center justify-center text-xl shrink-0 border border-amber-200">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#0f5132] text-[11px] font-bold uppercase tracking-wider mb-1">
+                Instrumen Evaluasi CIPP / IDEM · 39 Indikator · 78 Butir Pernyataan
+              </span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#0f5132]">Kuesioner Evaluasi Program Dai Pengabdian</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Seluruh jawaban akan dijaga kerahasiaannya dan digunakan untuk penelitian serta perbaikan program dakwah DDII.
+              </p>
+            </div>
           </div>
 
+          <!-- Tombol Bantu Testing / Demo -->
           <button
-            onclick="exportToCSV()"
-            class="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#134E4A] hover:bg-[#064E3B] text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2"
+            type="button"
+            onclick="fillDemoQuestionnaire()"
+            class="self-start md:self-auto px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition flex items-center gap-1.5 shrink-0"
           >
-            <i class="fa-solid fa-download"></i>
-            <span>Unduh Data (CSV)</span>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Isi Otomatis (Mode Demo)</span>
           </button>
         </div>
 
-        <!-- 4 Kartu Grid Profil -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-4">
-          <div class="rounded-2xl border border-slate-200/90 bg-[#FDFBF7] p-4 text-center">
-            <div id="stat-masjid" class="text-2xl sm:text-3xl font-extrabold text-[#134E4A]">0</div>
-            <div class="text-xs sm:text-sm text-slate-500 mt-1">Masjid Binaan</div>
+        <!-- Bar Progres Pengisian Sticky -->
+        <div class="sticky top-[62px] z-20 bg-[#faf8f2]/95 backdrop-blur-md border border-[#0f5132]/20 rounded-xl p-3.5 mb-6 shadow-xs">
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+            <span class="font-bold text-[#0f5132]">
+              <i class="fa-solid fa-tasks mr-1.5 text-[#d4a017]"></i>Progres Pengisian Kuesioner
+            </span>
+            <span id="q-progress-text" class="font-extrabold text-[#0f5132]">0 / 78 pernyataan terjawab (0%)</span>
           </div>
-          <div class="rounded-2xl border border-slate-200/90 bg-[#FDFBF7] p-4 text-center">
-            <div id="stat-majelis" class="text-2xl sm:text-3xl font-extrabold text-[#134E4A]">0</div>
-            <div class="text-xs sm:text-sm text-slate-500 mt-1">Majelis Taklim Binaan</div>
-          </div>
-          <div class="rounded-2xl border border-slate-200/90 bg-[#FDFBF7] p-4 text-center">
-            <div id="stat-muslim" class="text-2xl sm:text-3xl font-extrabold text-[#134E4A]">0</div>
-            <div class="text-xs sm:text-sm text-slate-500 mt-1">Penduduk Muslim</div>
-          </div>
-          <div class="rounded-2xl border border-slate-200/90 bg-[#FDFBF7] p-4 text-center">
-            <div id="stat-non-muslim" class="text-2xl sm:text-3xl font-extrabold text-[#134E4A]">0</div>
-            <div class="text-xs sm:text-sm text-slate-500 mt-1">Penduduk Non-Muslim</div>
+          <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+            <div id="q-progress-bar" class="bg-gradient-to-r from-[#0f5132] to-[#d4a017] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
-        <!-- Kartu Lebar: Penduduk Berhasil Diislamkan -->
-        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 sm:p-5 text-center mb-7">
-          <div id="stat-mualaf" class="text-3xl sm:text-4xl font-extrabold text-[#16A34A]">0</div>
-          <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Penduduk Berhasil Diislamkan (kumulatif)</div>
-        </div>
-
-        <!-- 2 Kolom Progress Bar Horizontal (Kemampuan Membaca Al-Qur'an & Kategori Jama'ah Dibina) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 pt-2 border-t border-slate-100">
-          <!-- Kiri: Kemampuan Membaca Al-Qur'an -->
-          <div>
-            <h3 class="text-sm font-bold text-[#134E4A] mb-3.5">Kemampuan Membaca Al-Qur'an</h3>
-            <div id="quran-bars-container" class="space-y-3">
-              <!-- Diisi otomatis via JS -->
+        <form id="kuesioner-form" onsubmit="handleKuesionerSubmit(event)" class="space-y-7">
+          <!-- IDENTITAS RESPONDEN -->
+          <div class="bg-[#faf8f2] rounded-2xl border border-[#0f5132]/15 p-5 sm:p-6">
+            <h3 class="text-base font-bold text-[#0f5132] mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-id-card text-[#d4a017]"></i>
+              <span>Identitas Responden</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  Nama Dai <span class="text-rose-600">*</span>
+                </label>
+                <input type="text" id="qNamaDai" required placeholder="Masukkan nama lengkap Dai..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  Lokasi Penempatan <span class="text-rose-600">*</span>
+                </label>
+                <input type="text" id="qLokasi" required placeholder="Contoh: Kab. Morowali, Sulawesi Tengah" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  Angkatan / Tahun Pengabdian <span class="text-rose-600">*</span>
+                </label>
+                <input type="text" id="qAngkatan" required placeholder="Contoh: Angkatan XII / 2026" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+                  Lama Bertugas (tahun) <span class="text-rose-600">*</span>
+                </label>
+                <input type="number" id="qLamaBertugas" step="0.5" min="0" required placeholder="Contoh: 2" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-[#157347] outline-none" />
+              </div>
             </div>
           </div>
 
-          <!-- Kanan: Kategori Jama'ah Dibina -->
-          <div>
-            <h3 class="text-sm font-bold text-[#134E4A] mb-3.5">Kategori Jama'ah Dibina</h3>
-            <div id="jamaah-bars-container" class="space-y-3">
-              <!-- Diisi otomatis via JS -->
+          <!-- PETUNJUK PENGISIAN & KETERANGAN SKALA 1-5 -->
+          <div class="rounded-2xl border border-amber-300/80 bg-amber-50/70 p-4 sm:p-5 text-xs sm:text-sm text-slate-700">
+            <div class="font-bold text-[#0f5132] mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-[#d4a017]"></i>
+              <span>Petunjuk Pengisian & Keterangan Skala Likert (1–5)</span>
+            </div>
+            <ul class="list-disc list-inside space-y-1 text-slate-600 mb-3">
+              <li>Bacalah setiap pernyataan dengan saksama dan pilih salah satu angka pada skala <strong>1 sampai 5</strong> yang paling sesuai dengan pengalaman Saudara/i.</li>
+              <li>Tidak ada jawaban benar atau salah. Pastikan seluruh <strong>78 butir pernyataan</strong> terisi sebelum menekan tombol kirim.</li>
+            </ul>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px] sm:text-xs font-semibold">
+              <div class="bg-white rounded-lg p-2 border border-amber-200"><span class="text-rose-600 font-extrabold">1</span> = Sangat Tidak Setuju</div>
+              <div class="bg-white rounded-lg p-2 border border-amber-200"><span class="text-orange-600 font-extrabold">2</span> = Tidak Setuju</div>
+              <div class="bg-white rounded-lg p-2 border border-amber-200"><span class="text-amber-600 font-extrabold">3</span> = Netral / Ragu-ragu</div>
+              <div class="bg-white rounded-lg p-2 border border-amber-200"><span class="text-teal-700 font-extrabold">4</span> = Setuju</div>
+              <div class="bg-white rounded-lg p-2 border border-amber-200 col-span-2 sm:col-span-1"><span class="text-[#0f5132] font-extrabold">5</span> = Sangat Setuju</div>
+            </div>
+          </div>
+
+          <!-- CONTAINER DINAMIS UNTUK SELURUH 78 BUTIR PERNYATAAN -->
+          <div id="kuesioner-sections-container" class="space-y-6">
+            <!-- Dirender otomatis oleh JavaScript -->
+          </div>
+
+          <!-- TOMBOL KIRIM KUESIONER -->
+          <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onclick="resetKuesionerForm()"
+              class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-100 transition"
+            >
+              Reset Jawaban
+            </button>
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-[#0f5132] to-[#157347] hover:from-[#0a3a23] hover:to-[#115e3a] text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Simpan & Kirim Kuesioner (78 Butir)</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: DASHBOARD (PENGELOLA) — Rekap Logbook + Rekap Kuesioner      -->
+    <!-- =================================================================== -->
+    <section id="view-dashboard" class="space-y-6 fade-in">
+
+      <!-- Sub-Navigasi Filter Tampilan Dashboard -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-3 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="dash-filter-all"
+            onclick="setDashboardFilter('all')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0f5132] text-white transition"
+          >
+            Semua Ringkasan
+          </button>
+          <button
+            id="dash-filter-logbook"
+            onclick="setDashboardFilter('logbook')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-emerald-50 transition"
+          >
+            Monitoring Logbook Lapangan
+          </button>
+          <button
+            id="dash-filter-kuesioner"
+            onclick="setDashboardFilter('kuesioner')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-emerald-50 transition"
+          >
+            Rekap Kuesioner Evaluasi (78 Butir)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            onclick="exportToCSV()"
+            class="px-3.5 py-1.5 rounded-xl bg-[#0f5132] hover:bg-[#157347] text-white text-xs font-bold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-file-csv"></i>
+            <span>CSV Logbook</span>
+          </button>
+          <button
+            onclick="exportKuesionerToCSV()"
+            class="px-3.5 py-1.5 rounded-xl bg-[#d4a017] hover:bg-amber-600 text-white text-xs font-bold transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-file-excel"></i>
+            <span>CSV Kuesioner</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- BAGIAN I DASHBOARD: MONITORING LOGBOOK LAPANGAN                     -->
+      <!-- ================================================================= -->
+      <div id="dash-section-logbook" class="space-y-6">
+        <!-- 4 KARTU STATISTIK UTAMA -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-[#157347]/40 transition">
+            <div id="stat-dai-melapor" class="text-3xl sm:text-4xl font-extrabold text-[#0f5132]">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Dai Melapor</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-[#157347]/40 transition">
+            <div id="stat-kegiatan-bulan" class="text-3xl sm:text-4xl font-extrabold text-[#0f5132]">0/0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Kegiatan Bulan Ini</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-[#157347]/40 transition">
+            <div id="stat-capaian-rencana" class="text-3xl sm:text-4xl font-extrabold text-[#0f5132]">0%</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Capaian Rencana</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-sm hover:border-rose-400/50 transition">
+            <div id="stat-kendala-terbuka" class="text-3xl sm:text-4xl font-extrabold text-[#DC2626]">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5">Kendala Terbuka</div>
+          </div>
+        </div>
+
+        <!-- PROFIL WILAYAH BINAAN + KEMAMPUAN QUR'AN + KATEGORI JAMA'AH -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🕌</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#0f5132]">
+                Profil Wilayah Binaan (akumulasi, data terbaru per Dai)
+              </h2>
+            </div>
+
+            <button
+              onclick="exportToCSV()"
+              class="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#0f5132] hover:bg-[#157347] text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2"
+            >
+              <i class="fa-solid fa-download"></i>
+              <span>Unduh Data (CSV)</span>
+            </button>
+          </div>
+
+          <!-- 4 Kartu Grid Profil -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-4">
+            <div class="rounded-2xl border border-slate-200/90 bg-[#faf8f2] p-4 text-center">
+              <div id="stat-masjid" class="text-2xl sm:text-3xl font-extrabold text-[#0f5132]">0</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1">Masjid Binaan</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-[#faf8f2] p-4 text-center">
+              <div id="stat-majelis" class="text-2xl sm:text-3xl font-extrabold text-[#0f5132]">0</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1">Majelis Taklim Binaan</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-[#faf8f2] p-4 text-center">
+              <div id="stat-muslim" class="text-2xl sm:text-3xl font-extrabold text-[#0f5132]">0</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1">Penduduk Muslim</div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-[#faf8f2] p-4 text-center">
+              <div id="stat-non-muslim" class="text-2xl sm:text-3xl font-extrabold text-[#0f5132]">0</div>
+              <div class="text-xs sm:text-sm text-slate-500 mt-1">Penduduk Non-Muslim</div>
+            </div>
+          </div>
+
+          <!-- Kartu Lebar: Penduduk Berhasil Diislamkan -->
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 sm:p-5 text-center mb-7">
+            <div id="stat-mualaf" class="text-3xl sm:text-4xl font-extrabold text-[#157347]">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Penduduk Berhasil Diislamkan (kumulatif)</div>
+          </div>
+
+          <!-- 2 Kolom Progress Bar Horizontal -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 pt-2 border-t border-slate-100">
+            <div>
+              <h3 class="text-sm font-bold text-[#0f5132] mb-3.5">Kemampuan Membaca Al-Qur'an</h3>
+              <div id="quran-bars-container" class="space-y-3"></div>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-[#0f5132] mb-3.5">Kategori Jama'ah Dibina</h3>
+              <div id="jamaah-bars-container" class="space-y-3"></div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- 3. RINGKASAN AKSESIBILITAS & DUKUNGAN SOSIAL -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">
-            <i class="fa-solid fa-road text-amber-600"></i>
-            <span>Aksesibilitas Lokasi</span>
+        <!-- RINGKASAN AKSESIBILITAS & DUKUNGAN SOSIAL -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f5132] mb-2">
+              <i class="fa-solid fa-road text-[#d4a017]"></i>
+              <span>Aksesibilitas Lokasi</span>
+            </div>
+            <div id="summary-akses" class="text-sm text-slate-700 font-medium">Memuat ringkasan...</div>
           </div>
-          <div id="summary-akses" class="text-sm text-slate-700 font-medium">Memuat ringkasan...</div>
-        </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">
-            <i class="fa-solid fa-tower-cell text-amber-600"></i>
-            <span>Sinyal & Infrastruktur</span>
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f5132] mb-2">
+              <i class="fa-solid fa-tower-cell text-[#d4a017]"></i>
+              <span>Sinyal & Infrastruktur</span>
+            </div>
+            <div id="summary-infrastruktur" class="text-sm text-slate-700 font-medium">Memuat ringkasan...</div>
           </div>
-          <div id="summary-infrastruktur" class="text-sm text-slate-700 font-medium">Memuat ringkasan...</div>
-        </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">
-            <i class="fa-solid fa-handshake-angle text-amber-600"></i>
-            <span>Kolaborasi Lembaga Lokal</span>
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0f5132] mb-2">
+              <i class="fa-solid fa-handshake-angle text-[#d4a017]"></i>
+              <span>Kolaborasi Lembaga Lokal</span>
+            </div>
+            <div id="summary-lembaga" class="text-sm text-slate-700 font-medium">Memuat ringkasan...</div>
           </div>
-          <div id="summary-lembaga" class="text-sm text-slate-700 font-medium">Memuat ringkasan...</div>
         </div>
-      </div>
 
-      <!-- 4. KENDALA TERBUKA (Sesuai Gambar Referensi 2) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">⚠️</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#134E4A]">Kendala Terbuka</h2>
+        <!-- KENDALA TERBUKA -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">⚠️</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#0f5132]">Kendala Terbuka</h2>
+            </div>
+            <span class="text-xs text-slate-400">Klik "Tandai Selesai" jika kendala telah ditangani</span>
           </div>
-          <span class="text-xs text-slate-400">Klik "Tandai Selesai" jika kendala telah ditangani</span>
+          <div id="kendala-list-container" class="space-y-3"></div>
         </div>
 
-        <div id="kendala-list-container" class="space-y-3">
-          <!-- Diisi otomatis via JS -->
-        </div>
-      </div>
+        <!-- STATUS TERBARU PER DAI -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0f5132]">Status Terbaru per Dai</h2>
+            <span class="text-xs text-slate-500">Klik tombol <strong>Detail</strong> untuk melihat isian lengkap A–E</span>
+          </div>
 
-      <!-- 5. STATUS TERBARU PER DAI (Tabel Sesuai Gambar Referensi 2) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <h2 class="text-base sm:text-lg font-extrabold text-[#134E4A]">Status Terbaru per Dai</h2>
-          <span class="text-xs text-slate-500">Klik tombol <strong>Detail</strong> untuk melihat isian lengkap A–E</span>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[680px]">
-            <thead>
-              <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <th class="py-3 px-3">DAI</th>
-                <th class="py-3 px-3">LOKASI</th>
-                <th class="py-3 px-3">LAPOR TERAKHIR</th>
-                <th class="py-3 px-3">CAPAIAN</th>
-                <th class="py-3 px-3">KENDALA</th>
-                <th class="py-3 px-3 text-right">AKSI</th>
-              </tr>
-            </thead>
-            <tbody id="dai-table-body" class="divide-y divide-slate-100 text-sm">
-              <!-- Diisi otomatis via JS -->
-            </tbody>
-          </table>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-3 px-3">DAI</th>
+                  <th class="py-3 px-3">LOKASI</th>
+                  <th class="py-3 px-3">LAPOR TERAKHIR</th>
+                  <th class="py-3 px-3">CAPAIAN</th>
+                  <th class="py-3 px-3">KENDALA</th>
+                  <th class="py-3 px-3 text-right">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="dai-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- BARIS KONTROL DATA (Reset Contoh / Hapus Semua) -->
+      <!-- ================================================================= -->
+      <!-- BAGIAN II DASHBOARD: REKAPITULASI HASIL KUESIONER EVALUASI (CIPP)  -->
+      <!-- ================================================================= -->
+      <div id="dash-section-kuesioner" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 text-[#d4a017] flex items-center justify-center text-base">
+              <i class="fa-solid fa-chart-column"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#0f5132]">
+                Rekapitulasi Hasil Kuesioner Evaluasi Program Dai (78 Butir)
+              </h2>
+              <p class="text-xs text-slate-500">Evaluasi Model CIPP / IDEM (Context, Input, Implementation, Output, Outcome, Impact, Feedback)</p>
+            </div>
+          </div>
+
+          <button
+            onclick="exportKuesionerToCSV()"
+            class="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#d4a017] hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-download"></i>
+            <span>Unduh Hasil Kuesioner (CSV)</span>
+          </button>
+        </div>
+
+        <!-- 3 Kartu Ringkasan Kuesioner -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-[#faf8f2] p-4 text-center">
+            <div id="q-stat-responden" class="text-3xl font-extrabold text-[#0f5132]">0</div>
+            <div class="text-xs sm:text-sm text-slate-500 mt-1">Responden Kuesioner</div>
+          </div>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 text-center">
+            <div id="q-stat-avg-total" class="text-3xl font-extrabold text-[#157347]">0.00 <span class="text-sm font-semibold text-slate-400">/ 5.00</span></div>
+            <div class="text-xs sm:text-sm text-slate-600 mt-1">Rata-rata Skor Keseluruhan</div>
+          </div>
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 text-center">
+            <div id="q-stat-predikat" class="text-2xl sm:text-3xl font-extrabold text-[#d4a017]">-</div>
+            <div class="text-xs sm:text-sm text-slate-600 mt-1">Kategori Capaian Evaluasi</div>
+          </div>
+        </div>
+
+        <!-- Grafik Batang Rata-rata per Dimensi CIPP (A - E) -->
+        <div class="bg-[#faf8f2] rounded-2xl border border-slate-200/80 p-4 sm:p-5">
+          <h3 class="text-sm font-bold text-[#0f5132] mb-4">Rata-rata Skor per Dimensi Evaluasi (Skala 1.00 – 5.00)</h3>
+          <div id="q-dimension-bars" class="space-y-3.5">
+            <!-- Dirender otomatis via JS -->
+          </div>
+        </div>
+
+        <!-- Tabel Ringkasan Per Responden Kuesioner -->
+        <div>
+          <h3 class="text-sm font-bold text-[#0f5132] mb-3">Daftar Responden Kuesioner Evaluasi</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-3 px-2.5">NAMA DAI</th>
+                  <th class="py-3 px-2.5">LOKASI / ANGKATAN</th>
+                  <th class="py-3 px-2.5 text-center">CONTEXT</th>
+                  <th class="py-3 px-2.5 text-center">INPUT</th>
+                  <th class="py-3 px-2.5 text-center">IMPLEM.</th>
+                  <th class="py-3 px-2.5 text-center">RESULT</th>
+                  <th class="py-3 px-2.5 text-center">FEEDBACK</th>
+                  <th class="py-3 px-2.5 text-center">RATA-RATA</th>
+                  <th class="py-3 px-2.5 text-right">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="kuesioner-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BARIS KONTROL DATA -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-500">
         <div>
-          Menampilkan <strong id="total-records-count">0</strong> total laporan tersimpan di perangkat ini.
+          Tersimpan <strong id="total-records-count">0</strong> laporan logbook & <strong id="total-q-records-count">0</strong> kuesioner evaluasi di perangkat ini.
         </div>
         <div class="flex items-center gap-2">
           <button
@@ -984,34 +1181,29 @@
 
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200/80 mt-12 py-5 text-center text-xs text-slate-500">
-    <p class="font-arabic text-base text-emerald-900 mb-0.5">بَارَكَ اللَّهُ فِيْكُمْ وَفِي جُهُودِكُمْ</p>
-    <p>Logbook & Dashboard Dai Pengabdian &copy; 2026 — Sistem Informasi Dakwah & Pemberdayaan Umat</p>
+    <p class="font-arabic text-base text-[#0f5132] mb-0.5">بَارَكَ اللَّهُ فِيْكُمْ وَفِي جُهُودِكُمْ</p>
+    <p>Logbook, Kuesioner & Dashboard Dai Pengabdian — Dewan Da'wah Islamiyah Indonesia (DDII) &copy; 2026</p>
   </footer>
 
   <!-- =================================================================== -->
-  <!-- MODAL DETAIL LAPORAN DAI (Bagian A - E Lengkap)                     -->
+  <!-- MODAL DETAIL LAPORAN / DETAIL JAWABAN KUESIONER                     -->
   <!-- =================================================================== -->
   <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
-      <!-- Modal Header -->
       <div class="islamic-pattern text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Rincian Logbook Dai</span>
-          <h3 id="modal-title" class="text-lg font-extrabold text-white">Detail Laporan</h3>
+          <span id="modal-subtitle" class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Rincian Data</span>
+          <h3 id="modal-title" class="text-lg font-extrabold text-white">Detail</h3>
         </div>
         <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- Modal Body -->
-      <div id="modal-body" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
-        <!-- Diisi otomatis via JS -->
-      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700"></div>
 
-      <!-- Modal Footer -->
       <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-[#134E4A] text-white font-bold text-xs sm:text-sm hover:bg-[#064E3B] transition">
+        <button onclick="closeModal()" class="px-5 py-2 rounded-xl bg-[#0f5132] text-white font-bold text-xs sm:text-sm hover:bg-[#157347] transition">
           Tutup Rincian
         </button>
       </div>
@@ -1019,13 +1211,248 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT                                 -->
+  <!-- JAVASCRIPT LOGIC & DATA 78 BUTIR KUESIONER                          -->
   <!-- =================================================================== -->
   <script>
-    const STORAGE_KEY = 'logbook_dai_pengabdian_v1';
+    const LOGBOOK_STORAGE_KEY = 'ddii_logbook_dai_v2';
+    const KUESIONER_STORAGE_KEY = 'ddii_kuesioner_dai_v2';
 
-    // Data Awal Contoh (Sesuai Gambar Referensi: Susana di Bekasi & Dahlia di Morowali)
-    const INITIAL_SAMPLE_DATA = [
+    // =========================================================================
+    // STRUKTUR LENGKAP 78 BUTIR KUESIONER UNTUK DAI (SESUAI FILE WORD)
+    // =========================================================================
+    const QUESTIONNAIRE_STRUCTURE = [
+      {
+        dimId: 'context',
+        code: 'A',
+        title: 'A. CONTEXT',
+        subtitle: 'Kebutuhan program, karakteristik wilayah/masyarakat, serta dukungan sosial-budaya',
+        subgroups: [
+          {
+            name: 'Kebutuhan dan relevansi program',
+            items: [
+              { id: 'C1', text: 'Program Dai Pengabdian yang saya jalankan sesuai dengan kebutuhan dakwah masyarakat di lokasi pengabdian.' },
+              { id: 'C2', text: 'Tujuan program yang saya laksanakan sesuai dengan permasalahan yang dihadapi masyarakat setempat.' }
+            ]
+          },
+          {
+            name: 'Karakteristik wilayah dan masyarakat',
+            items: [
+              { id: 'C3', text: 'Saya memahami kondisi sosial dan keagamaan masyarakat sebagai dasar pelaksanaan dakwah.' },
+              { id: 'C4', text: 'Saya mempertimbangkan kondisi keagamaan masyarakat dalam merancang kegiatan dakwah.' },
+              { id: 'C5', text: 'Saya memahami karakteristik mad’u di lokasi pengabdian.' },
+              { id: 'C6', text: 'Saya menyesuaikan dengan karakteristik mad’u dalam kegiatan dakwah.' },
+              { id: 'C7', text: 'Saya mempertimbangkan kondisi geografis dalam melaksanakan dakwah.' },
+              { id: 'C8', text: 'Saya mempertimbangkan kondisi demografis masyarakat dalam melaksanakan dakwah.' }
+            ]
+          },
+          {
+            name: 'Sosial-budaya dan dukungan lingkungan',
+            items: [
+              { id: 'C9', text: 'Saya mempertimbangkan nilai dan budaya lokal dalam pelaksanaan dakwah.' },
+              { id: 'C10', text: 'Saya menghormati kebiasaan dan adat masyarakat setempat.' },
+              { id: 'C11', text: 'Saya mengenali tantangan sosial-budaya yang memengaruhi pelaksanaan dakwah di lokasi saya.' },
+              { id: 'C12', text: 'Saya menyiapkan strategi menghadapi tantangan sosial-budaya di lokasi pengabdian.' },
+              { id: 'C13', text: 'Saya memanfaatkan potensi masyarakat setempat untuk mendukung kegiatan dakwah.' },
+              { id: 'C14', text: 'Masyarakat memiliki potensi yang dapat mendukung pelaksanaan program dakwah saya.' },
+              { id: 'C15', text: 'Saya mendapat dukungan dari tokoh agama atau tokoh masyarakat setempat.' },
+              { id: 'C16', text: 'Saya menjalin kerja sama dengan mitra lokal dalam pelaksanaan dakwah.' }
+            ]
+          }
+        ]
+      },
+      {
+        dimId: 'input',
+        code: 'B',
+        title: 'B. INPUT',
+        subtitle: 'Kompetensi dan kesiapan dai, pembekalan kelembagaan, dan sumber daya program',
+        subgroups: [
+          {
+            name: 'Kompetensi dan kesiapan dai',
+            items: [
+              { id: 'I1', text: 'Saya memiliki bekal keilmuan ke-Islaman untuk mendukung pelaksanaan tugas dakwah selama pengabdian.' },
+              { id: 'I2', text: 'Saya menguasai materi keislaman yang relevan dengan kebutuhan dakwah di lokasi pengabdian.' },
+              { id: 'I3', text: 'Saya mampu menyampaikan pesan dakwah dengan bahasa yang mudah dipahami masyarakat setempat.' },
+              { id: 'I4', text: 'Saya memiliki kemampuan komunikasi yang memadai untuk berdakwah di lokasi pengabdian.' },
+              { id: 'I5', text: 'Saya mampu menyesuaikan diri dengan karakter sosial dan budaya masyarakat di lokasi pengabdian.' },
+              { id: 'I6', text: 'Saya memiliki kesiapan untuk beradaptasi dengan lingkungan baru di lokasi pengabdian.' },
+              { id: 'I7', text: 'Saya menjaga integritas dan akhlak dalam menjalankan tugas sebagai dai pengabdian.' },
+              { id: 'I8', text: 'Saya memiliki komitmen untuk melaksanakan tugas pengabdian sesuai tanggung jawab yang diberikan.' }
+            ]
+          },
+          {
+            name: 'Pembekalan dan dukungan kelembagaan',
+            items: [
+              { id: 'I9', text: 'Pembekalan yang saya terima memberikan bekal yang diperlukan untuk melaksanakan tugas pengabdian.' },
+              { id: 'I10', text: 'Materi pembekalan yang saya terima sesuai dengan kondisi lapangan.' },
+              { id: 'I11', text: 'Saya memperoleh kejelasan mengenai lokasi dan tugas penempatan sebelum diberangkatkan.' },
+              { id: 'I12', text: 'Lokasi penempatan saya sesuai dengan kompetensi dan kemampuan yang saya miliki.' },
+              { id: 'I13', text: 'Lembaga memberikan dukungan administratif yang saya perlukan selama pengabdian.' },
+              { id: 'I14', text: 'Saya mendapat kemudahan administratif dari lembaga selama menjalankan tugas.' }
+            ]
+          },
+          {
+            name: 'Sumber daya program',
+            items: [
+              { id: 'I15', text: 'Sarana, prasarana, dan pendanaan yang tersedia cukup mendukung pelaksanaan kegiatan dakwah saya.' },
+              { id: 'I16', text: 'Teknologi dan media pendukung dakwah yang tersedia dapat saya gunakan dengan baik.' }
+            ]
+          }
+        ]
+      },
+      {
+        dimId: 'implementation',
+        code: 'C',
+        title: 'C. IMPLEMENTATION',
+        subtitle: 'Kesesuaian pelaksanaan, interaksi masyarakat, adaptasi, dan supervisi',
+        subgroups: [
+          {
+            name: 'Kesesuaian dan konsistensi pelaksanaan',
+            items: [
+              { id: 'IM1', text: 'Saya melaksanakan kegiatan dakwah sesuai dengan tujuan dan rencana Program Dai Pengabdian.' },
+              { id: 'IM2', text: 'Saya melaksanakan kegiatan dakwah sesuai dengan program kerja yang telah disusun.' },
+              { id: 'IM3', text: 'Saya melaksanakan kegiatan dakwah secara rutin/konsisten sesuai kebutuhan masyarakat.' },
+              { id: 'IM4', text: 'Saya menggunakan metode dakwah sesuai dengan karakteristik masyarakat setempat.' }
+            ]
+          },
+          {
+            name: 'Interaksi dan partisipasi masyarakat (proses)',
+            items: [
+              { id: 'IM5', text: 'Saya membangun interaksi yang baik dengan masyarakat selama melaksanakan pengabdian.' },
+              { id: 'IM6', text: 'Masyarakat merespons positif interaksi yang saya bangun selama pengabdian.' },
+              { id: 'IM7', text: 'Masyarakat terlibat secara aktif dalam kegiatan dakwah yang saya laksanakan.' },
+              { id: 'IM8', text: 'Saya melibatkan masyarakat dalam perencanaan dan pelaksanaan kegiatan dakwah.' },
+              { id: 'IM9', text: 'Saya berhasil membangun kemitraan dengan tokoh atau lembaga lokal dalam pelaksanaan dakwah.' },
+              { id: 'IM10', text: 'Saya berkolaborasi dengan lembaga setempat dalam menjalankan program pengabdian.' }
+            ]
+          },
+          {
+            name: 'Adaptasi dan responsivitas',
+            items: [
+              { id: 'IM11', text: 'Saya menyesuaikan pendekatan dakwah dengan karakteristik dan kebiasaan masyarakat setempat.' },
+              { id: 'IM12', text: 'Saya merespons kebutuhan dan permasalahan masyarakat yang muncul selama pengabdian.' },
+              { id: 'IM13', text: 'Saya mampu mengatasi kendala yang muncul selama pelaksanaan program pengabdian.' },
+              { id: 'IM14', text: 'Kendala yang saya hadapi selama pengabdian mendapatkan respons dan bantuan yang memadai.' }
+            ]
+          },
+          {
+            name: 'Monitoring dan supervisi',
+            items: [
+              { id: 'IM15', text: 'Saya mendapatkan monitoring secara berkala dari pengelola.' },
+              { id: 'IM16', text: 'Saya menyampaikan laporan kegiatan secara berkala sesuai ketentuan.' },
+              { id: 'IM17', text: 'Saya mendapatkan arahan ketika menghadapi kendala dalam pelaksanaan pengabdian.' },
+              { id: 'IM18', text: 'Saya dapat memperbaiki kualitas dakwah setelah mendapat arahan dari pengelola.' }
+            ]
+          }
+        ]
+      },
+      {
+        dimId: 'output',
+        code: 'D1',
+        title: 'D.1 RESULT — Output',
+        subtitle: 'Capaian langsung program dakwah di lapangan',
+        subgroups: [
+          {
+            name: 'Capaian langsung program',
+            items: [
+              { id: 'R1', text: 'Saya dapat mencapai tujuan yang ditetapkan dalam Program Dai Pengabdian.' },
+              { id: 'R2', text: 'Saya berhasil mencapai target yang ditetapkan dalam Program Dai Pengabdian.' },
+              { id: 'R3', text: 'Saya berhasil menjangkau sasaran dakwah sesuai dengan target program.' },
+              { id: 'R4', text: 'Saya berhasil menjangkau kelompok masyarakat yang menjadi sasaran dakwah.' },
+              { id: 'R5', text: 'Saya dapat melaksanakan secara nyata kegiatan dakwah yang direncanakan selama masa pengabdian.' },
+              { id: 'R6', text: 'Saya mendokumentasikan pelaksanaan kegiatan dakwah sebagai bukti capaian program.' }
+            ]
+          }
+        ]
+      },
+      {
+        dimId: 'outcome',
+        code: 'D2',
+        title: 'D.2 RESULT — Outcome',
+        subtitle: 'Perubahan kompetensi pada diri dai dan pemahaman/perilaku keagamaan masyarakat',
+        subgroups: [
+          {
+            name: 'Perubahan pada dai',
+            items: [
+              { id: 'R7', text: 'Pengalaman selama pengabdian meningkatkan kemampuan saya dalam melaksanakan tugas dakwah.' },
+              { id: 'R8', text: 'Kompetensi dakwah saya meningkat setelah menjalani Program Dai Pengabdian.' },
+              { id: 'R9', text: 'Program pengabdian mendukung perkembangan profesionalitas saya sebagai dai.' },
+              { id: 'R10', text: 'Rasa tanggung jawab saya terhadap tugas dakwah meningkat setelah menjalani pengabdian.' }
+            ]
+          },
+          {
+            name: 'Perubahan pada masyarakat',
+            items: [
+              { id: 'R11', text: 'Masyarakat menunjukkan peningkatan pemahaman terhadap materi keagamaan yang saya berikan.' },
+              { id: 'R12', text: 'Program pengabdian yang saya laksanakan dapat meningkatkan pemahaman keagamaan masyarakat.' },
+              { id: 'R13', text: 'Kegiatan pengabdian yang saya lakukan mendorong perubahan positif dalam perilaku keagamaan masyarakat.' },
+              { id: 'R14', text: 'Saya mengamati perubahan sikap keagamaan yang lebih baik pada masyarakat binaan.' },
+              { id: 'R15', text: 'Kegiatan pengabdian yang saya lakukan dapat meningkatkan partisipasi masyarakat dalam kegiatan keagamaan.' },
+              { id: 'R16', text: 'Setelah program pengabdian berjalan, semakin banyak masyarakat yang berpartisipasi dalam kegiatan keagamaan.' },
+              { id: 'R17', text: 'Kegiatan pengabdian yang saya lakukan membantu memperkuat hubungan sosial di masyarakat.' },
+              { id: 'R18', text: 'Hubungan antarwarga menjadi lebih erat melalui kegiatan pengabdian yang saya laksanakan.' }
+            ]
+          }
+        ]
+      },
+      {
+        dimId: 'impact',
+        code: 'D3',
+        title: 'D.3 RESULT — Impact',
+        subtitle: 'Perubahan struktural dan kelembagaan keagamaan jangka panjang',
+        subgroups: [
+          {
+            name: 'Perubahan struktural/kelembagaan jangka panjang',
+            items: [
+              { id: 'R19', text: 'Kegiatan keagamaan di masyarakat berkembang melalui program pengabdian yang saya laksanakan.' },
+              { id: 'R20', text: 'Kegiatan pengabdian yang saya lakukan dapat mendorong terbentuknya atau menguatnya kelompok/lembaga keagamaan di masyarakat.' }
+            ]
+          }
+        ]
+      },
+      {
+        dimId: 'feedback',
+        code: 'E',
+        title: 'E. FEEDBACK',
+        subtitle: 'Penyampaian hasil evaluasi, dokumentasi, dan tindak lanjut perbaikan program',
+        subgroups: [
+          {
+            name: 'Penyampaian dan dokumentasi hasil evaluasi',
+            items: [
+              { id: 'F1', text: 'Hasil evaluasi pelaksanaan pengabdian disampaikan kembali kepada saya.' },
+              { id: 'F2', text: 'Hasil evaluasi terhadap kinerja saya terdokumentasi dengan baik oleh pengelola.' },
+              { id: 'F3', text: 'Saya menerima umpan balik dari pengelola terkait temuan hasil evaluasi.' },
+              { id: 'F4', text: 'Saya memberikan tanggapan terhadap hasil evaluasi yang disampaikan kepada saya.' }
+            ]
+          },
+          {
+            name: 'Tindak lanjut dan perbaikan program',
+            items: [
+              { id: 'F5', text: 'Masukan dari hasil evaluasi saya tindaklanjuti dalam pelaksanaan tugas berikutnya.' },
+              { id: 'F6', text: 'Saya memperbaiki cara kerja saya berdasarkan hasil evaluasi yang diterima.' },
+              { id: 'F7', text: 'Hasil evaluasi digunakan untuk memperbaiki pelaksanaan tugas dakwah saya.' },
+              { id: 'F8', text: 'Pembinaan yang saya terima meningkat setelah adanya hasil evaluasi program.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Flatten seluruh 78 butir untuk kemudahan akses
+    const ALL_QUESTION_ITEMS = QUESTIONNAIRE_STRUCTURE.flatMap(dim =>
+      dim.subgroups.flatMap(sg =>
+        sg.items.map(item => ({
+          ...item,
+          dimId: dim.dimId,
+          dimTitle: dim.title,
+          subgroup: sg.name
+        }))
+      )
+    );
+
+    // =========================================================================
+    // DATA CONTOH AWAL LOGBOOK & KUESIONER
+    // =========================================================================
+    const INITIAL_LOGBOOK_DATA = [
       {
         id: 'rep-1',
         namaDai: 'Susana',
@@ -1046,20 +1473,8 @@
         majelisTaklim: 3,
         jumlahShaf: 4,
         kategoriJamaah: ['Anak-anak', 'Remaja', 'Ibu-ibu'],
-        jumlahJamaahDetail: {
-          'Anak-anak': 15,
-          'Remaja': 12,
-          'Ibu-ibu': 18,
-          'Bapak-bapak': 0,
-          'Gabungan': 0,
-          'Lainnya': 5
-        },
-        quran: {
-          belumBisa: 4,
-          iqro: 6,
-          lancar: 10,
-          hafal: 3
-        },
+        jumlahJamaahDetail: { 'Anak-anak': 15, 'Remaja': 12, 'Ibu-ibu': 18, 'Bapak-bapak': 0, 'Gabungan': 0, 'Lainnya': 5 },
+        quran: { belumBisa: 4, iqro: 6, lancar: 10, hafal: 3 },
         aktivitasMasyarakat: ['Karyawan Swasta', 'Pedagang', 'Wiraswasta'],
         aktivitasLainnya: '',
         aksesLokasi: 'Mudah',
@@ -1098,20 +1513,8 @@
         majelisTaklim: 2,
         jumlahShaf: 2,
         kategoriJamaah: ['Remaja', 'Ibu-ibu', 'Lainnya'],
-        jumlahJamaahDetail: {
-          'Anak-anak': 8,
-          'Remaja': 8,
-          'Ibu-ibu': 10,
-          'Bapak-bapak': 0,
-          'Gabungan': 0,
-          'Lainnya': 5
-        },
-        quran: {
-          belumBisa: 5,
-          iqro: 4,
-          lancar: 5,
-          hafal: 2
-        },
+        jumlahJamaahDetail: { 'Anak-anak': 8, 'Remaja': 8, 'Ibu-ibu': 10, 'Bapak-bapak': 0, 'Gabungan': 0, 'Lainnya': 5 },
+        quran: { belumBisa: 5, iqro: 4, lancar: 5, hafal: 2 },
         aktivitasMasyarakat: ['Petani', 'Nelayan'],
         aktivitasLainnya: 'Pekerja tambang lokal',
         aksesLokasi: 'Sulit',
@@ -1132,12 +1535,43 @@
       }
     ];
 
-    // State Aplikasi
-    let reports = [];
+    // Buat 2 contoh respon kuesioner (78 butir)
+    function buildSampleAnswers(basePattern) {
+      const answers = {};
+      ALL_QUESTION_ITEMS.forEach((item, idx) => {
+        answers[item.id] = basePattern[idx % basePattern.length];
+      });
+      return answers;
+    }
 
-    // Inisialisasi Saat Halaman Dimuat
+    const INITIAL_KUESIONER_DATA = [
+      {
+        id: 'ques-1',
+        namaDai: 'Susana',
+        lokasi: 'Cikarang Barat, Bekasi',
+        angkatan: 'Angkatan XI / 2025',
+        lamaBertugas: '2',
+        submittedAt: '2026-09-22',
+        answers: buildSampleAnswers([5, 4, 5, 5, 4, 5, 4, 5])
+      },
+      {
+        id: 'ques-2',
+        namaDai: 'Dahlia',
+        lokasi: 'Bahodopi, Morowali',
+        angkatan: 'Angkatan XII / 2026',
+        lamaBertugas: '1',
+        submittedAt: '2026-09-22',
+        answers: buildSampleAnswers([4, 4, 5, 4, 3, 4, 4, 5])
+      }
+    ];
+
+    let reports = [];
+    let questionnaires = [];
+
+    // =========================================================================
+    // INISIALISASI HALAMAN
+    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      // Set tanggal hari ini di header & form
       const today = new Date();
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
       document.getElementById('header-date').textContent = today.toLocaleDateString('id-ID', options);
@@ -1147,57 +1581,253 @@
       const dd = String(today.getDate()).padStart(2, '0');
       document.getElementById('tanggalLaporan').value = `${yyyy}-${mm}-${dd}`;
 
-      // Muat data dari localStorage
-      loadReports();
+      loadAllStorage();
+      renderQuestionnaireForm();
       renderDashboard();
     });
 
-    // Muat data dari localStorage (jika kosong, isi contoh awal)
-    function loadReports() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          reports = JSON.parse(saved);
-        } catch (e) {
-          reports = [...INITIAL_SAMPLE_DATA];
-          saveReports();
-        }
+    function loadAllStorage() {
+      const savedLogbook = localStorage.getItem(LOGBOOK_STORAGE_KEY);
+      if (savedLogbook) {
+        try { reports = JSON.parse(savedLogbook); } catch (e) { reports = [...INITIAL_LOGBOOK_DATA]; }
       } else {
-        reports = [...INITIAL_SAMPLE_DATA];
-        saveReports();
+        reports = [...INITIAL_LOGBOOK_DATA];
+        saveLogbooks();
+      }
+
+      const savedQues = localStorage.getItem(KUESIONER_STORAGE_KEY);
+      if (savedQues) {
+        try { questionnaires = JSON.parse(savedQues); } catch (e) { questionnaires = [...INITIAL_KUESIONER_DATA]; }
+      } else {
+        questionnaires = [...INITIAL_KUESIONER_DATA];
+        saveQuestionnaires();
       }
     }
 
-    function saveReports() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+    function saveLogbooks() {
+      localStorage.setItem(LOGBOOK_STORAGE_KEY, JSON.stringify(reports));
     }
 
-    // Navigasi Antar Tab
+    function saveQuestionnaires() {
+      localStorage.setItem(KUESIONER_STORAGE_KEY, JSON.stringify(questionnaires));
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB UTAMA
+    // =========================================================================
     function switchTab(tabName) {
-      const viewInput = document.getElementById('view-input');
-      const viewDashboard = document.getElementById('view-dashboard');
-      const btnInput = document.getElementById('tab-btn-input');
-      const btnDashboard = document.getElementById('tab-btn-dashboard');
+      const tabs = ['input', 'kuesioner', 'dashboard'];
+      const activeClass = 'px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 bg-[#0f5132] text-white shadow-md';
+      const inactiveClass = 'px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-[#0f5132] hover:bg-emerald-50';
 
-      if (tabName === 'input') {
-        viewInput.classList.remove('hidden');
-        viewDashboard.classList.add('hidden');
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.className = activeClass;
+        } else {
+          view.classList.add('hidden');
+          btn.className = inactiveClass;
+        }
+      });
 
-        btnInput.className = 'px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-2 bg-[#134E4A] text-white shadow-md';
-        btnDashboard.className = 'px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-emerald-900 hover:bg-emerald-50';
-      } else {
-        viewDashboard.classList.remove('hidden');
-        viewInput.classList.add('hidden');
-
-        btnDashboard.className = 'px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-2 bg-[#134E4A] text-white shadow-md';
-        btnInput.className = 'px-4 sm:px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-emerald-900 hover:bg-emerald-50';
-
+      if (tabName === 'dashboard') {
         renderDashboard();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Toggle input tokoh lokal
+    // Sub-filter Dashboard
+    function setDashboardFilter(filter) {
+      const secLogbook = document.getElementById('dash-section-logbook');
+      const secKuesioner = document.getElementById('dash-section-kuesioner');
+      const filters = ['all', 'logbook', 'kuesioner'];
+
+      filters.forEach(f => {
+        const btn = document.getElementById(`dash-filter-${f}`);
+        btn.className = f === filter
+          ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0f5132] text-white transition'
+          : 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-emerald-50 transition';
+      });
+
+      if (filter === 'all') {
+        secLogbook.classList.remove('hidden');
+        secKuesioner.classList.remove('hidden');
+      } else if (filter === 'logbook') {
+        secLogbook.classList.remove('hidden');
+        secKuesioner.classList.add('hidden');
+      } else {
+        secLogbook.classList.add('hidden');
+        secKuesioner.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // RENDER & LOGIKA KUESIONER 78 BUTIR
+    // =========================================================================
+    function renderQuestionnaireForm() {
+      const container = document.getElementById('kuesioner-sections-container');
+      container.innerHTML = QUESTIONNAIRE_STRUCTURE.map(dim => {
+        const subgroupsHtml = dim.subgroups.map(sg => {
+          const itemsHtml = sg.items.map(item => `
+            <div class="p-3.5 sm:p-4 rounded-xl border border-slate-200/90 bg-white hover:border-[#157347]/50 transition flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="flex items-start gap-2.5 pr-2">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[#0f5132] font-extrabold text-xs shrink-0 mt-0.5">
+                  ${item.id}
+                </span>
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(item.text)}</p>
+              </div>
+
+              <!-- Pilihan Skala 1 - 5 -->
+              <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                <span class="text-[10px] text-slate-400 mr-1 lg:hidden">STS</span>
+                ${[1, 2, 3, 4, 5].map(val => `
+                  <label class="cursor-pointer select-none">
+                    <input
+                      type="radio"
+                      name="q_${item.id}"
+                      value="${val}"
+                      onchange="updateQuestionnaireProgress()"
+                      class="sr-only likert-radio"
+                    />
+                    <span class="likert-pill w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-300 bg-[#faf8f2] hover:bg-emerald-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center transition-all duration-150">
+                      ${val}
+                    </span>
+                  </label>
+                `).join('')}
+                <span class="text-[10px] text-slate-400 ml-1 lg:hidden">SS</span>
+              </div>
+            </div>
+          `).join('');
+
+          return `
+            <div class="space-y-2.5">
+              <div class="text-xs sm:text-sm font-bold text-[#157347] uppercase tracking-wide pl-1 border-l-4 border-[#d4a017]">
+                &nbsp;${escapeHtml(sg.name)}
+              </div>
+              <div class="space-y-2.5">
+                ${itemsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-[#faf8f2] rounded-2xl border border-[#0f5132]/15 p-4 sm:p-6 space-y-5">
+            <div class="border-b border-[#0f5132]/10 pb-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#0f5132]">${escapeHtml(dim.title)}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(dim.subtitle)}</p>
+            </div>
+            ${subgroupsHtml}
+          </div>
+        `;
+      }).join('');
+
+      updateQuestionnaireProgress();
+    }
+
+    function updateQuestionnaireProgress() {
+      let answeredCount = 0;
+      ALL_QUESTION_ITEMS.forEach(item => {
+        if (document.querySelector(`input[name="q_${item.id}"]:checked`)) {
+          answeredCount++;
+        }
+      });
+      const total = ALL_QUESTION_ITEMS.length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('q-progress-text').textContent = `${answeredCount} / ${total} pernyataan terjawab (${pct}%)`;
+      document.getElementById('q-progress-bar').style.width = `${pct}%`;
+    }
+
+    function fillDemoQuestionnaire() {
+      if (!document.getElementById('qNamaDai').value.trim()) {
+        document.getElementById('qNamaDai').value = 'Ust. Muhammad Fatih';
+      }
+      if (!document.getElementById('qLokasi').value.trim()) {
+        document.getElementById('qLokasi').value = 'Kab. Halmahera Selatan, Maluku Utara';
+      }
+      if (!document.getElementById('qAngkatan').value.trim()) {
+        document.getElementById('qAngkatan').value = 'Angkatan XII / 2026';
+      }
+      if (!document.getElementById('qLamaBertugas').value.trim()) {
+        document.getElementById('qLamaBertugas').value = '1.5';
+      }
+
+      ALL_QUESTION_ITEMS.forEach((item, idx) => {
+        const val = (idx % 3 === 0) ? 5 : 4;
+        const radio = document.querySelector(`input[name="q_${item.id}"][value="${val}"]`);
+        if (radio) radio.checked = true;
+      });
+      updateQuestionnaireProgress();
+      showToast('Seluruh 78 butir pernyataan berhasil diisi otomatis (Mode Demo).', 'success');
+    }
+
+    function resetKuesionerForm() {
+      document.getElementById('kuesioner-form').reset();
+      updateQuestionnaireProgress();
+      showToast('Jawaban kuesioner telah dibersihkan.', 'warning');
+    }
+
+    function handleKuesionerSubmit(e) {
+      e.preventDefault();
+
+      const namaDai = document.getElementById('qNamaDai').value.trim();
+      const lokasi = document.getElementById('qLokasi').value.trim();
+      const angkatan = document.getElementById('qAngkatan').value.trim();
+      const lamaBertugas = document.getElementById('qLamaBertugas').value.trim();
+
+      if (!namaDai || !lokasi || !angkatan || !lamaBertugas) {
+        showToast('Mohon lengkapi Identitas Responden terlebih dahulu.', 'error');
+        return;
+      }
+
+      const answers = {};
+      const missingIds = [];
+
+      ALL_QUESTION_ITEMS.forEach(item => {
+        const checked = document.querySelector(`input[name="q_${item.id}"]:checked`);
+        if (checked) {
+          answers[item.id] = Number(checked.value);
+        } else {
+          missingIds.push(item.id);
+        }
+      });
+
+      if (missingIds.length > 0) {
+        showToast(`Masih ada ${missingIds.length} pernyataan belum dijawab (pertama: ${missingIds[0]}).`, 'error');
+        const firstMissingEl = document.querySelector(`input[name="q_${missingIds[0]}"]`);
+        if (firstMissingEl) {
+          firstMissingEl.closest('div.p-3\\.5, div.p-4')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+      const newEntry = {
+        id: 'ques-' + Date.now(),
+        namaDai,
+        lokasi,
+        angkatan,
+        lamaBertugas,
+        submittedAt: today,
+        answers
+      };
+
+      questionnaires.push(newEntry);
+      saveQuestionnaires();
+
+      document.getElementById('kuesioner-form').reset();
+      updateQuestionnaireProgress();
+
+      showToast(`Jazakallahu khairan! Kuesioner Dai ${namaDai} berhasil disimpan.`, 'success');
+      switchTab('dashboard');
+      setDashboardFilter('kuesioner');
+    }
+
+    // =========================================================================
+    // LOGIKA LOGBOOK FORM
+    // =========================================================================
     function toggleTokohInput(show) {
       const box = document.getElementById('tokoh-detail-box');
       if (show) {
@@ -1208,19 +1838,16 @@
       }
     }
 
-    // Helper ambil nilai checkbox tercentang
     function getCheckedValues(name) {
       return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
     }
 
-    // Helper ambil nilai radio terpilih
     function getRadioValue(name) {
       const el = document.querySelector(`input[name="${name}"]:checked`);
       return el ? el.value : '';
     }
 
-    // Submit Form Input Laporan
-    function handleFormSubmit(e) {
+    function handleLogbookSubmit(e) {
       e.preventDefault();
 
       const namaDai = document.getElementById('namaDai').value.trim();
@@ -1294,22 +1921,22 @@
       };
 
       reports.push(newReport);
-      saveReports();
+      saveLogbooks();
 
-      // Reset form & pindah ke dashboard
       document.getElementById('logbook-form').reset();
       toggleTokohInput(false);
-      const today = new Date().toISOString().split('T')[0];
-      document.getElementById('tanggalLaporan').value = today;
+      document.getElementById('tanggalLaporan').value = new Date().toISOString().split('T')[0];
 
-      showToast(`Alhamdulillah! Laporan Dai ${namaDai} berhasil disimpan.`, 'success');
+      showToast(`Alhamdulillah! Logbook Dai ${namaDai} berhasil disimpan.`, 'success');
       switchTab('dashboard');
+      setDashboardFilter('all');
     }
 
-    // Ambil Laporan Terbaru per Nama Dai (untuk akumulasi profil wilayah & status per Dai)
+    // =========================================================================
+    // RENDER DASHBOARD (LOGBOOK + KUESIONER EVALUASI)
+    // =========================================================================
     function getLatestReportPerDai() {
       const map = new Map();
-      // Urutkan berdasarkan tanggal laporan ascending lalu urutan input
       const sorted = [...reports].sort((a, b) => a.tanggalLaporan.localeCompare(b.tanggalLaporan));
       sorted.forEach(rep => {
         const key = rep.namaDai.trim().toLowerCase();
@@ -1318,12 +1945,12 @@
       return Array.from(map.values());
     }
 
-    // Render Seluruh Komponen Dashboard
     function renderDashboard() {
       const latestPerDai = getLatestReportPerDai();
       document.getElementById('total-records-count').textContent = reports.length;
+      document.getElementById('total-q-records-count').textContent = questionnaires.length;
 
-      // 1. Statistik Utama Baris Atas
+      // 1. Statistik Utama Logbook
       const totalDai = latestPerDai.length;
       let totalRealisasi = 0;
       let totalRencana = 0;
@@ -1334,8 +1961,6 @@
       });
 
       const capaianPersen = totalRencana > 0 ? Math.round((totalRealisasi / totalRencana) * 100) : 0;
-
-      // Kendala Terbuka: dari seluruh laporan yang memiliki kendala != 'Tidak ada kendala' dan status != 'Selesai'
       const openIssues = reports.filter(
         r => r.kategoriKendala && r.kategoriKendala !== 'Tidak ada kendala' && r.statusKendala !== 'Selesai'
       );
@@ -1345,23 +1970,10 @@
       document.getElementById('stat-capaian-rencana').textContent = `${capaianPersen}%`;
       document.getElementById('stat-kendala-terbuka').textContent = openIssues.length;
 
-      // 2. Profil Wilayah Binaan (Akumulasi data terbaru per Dai)
-      let totalMasjid = 0;
-      let totalMajelis = 0;
-      let totalMuslim = 0;
-      let totalNonMuslim = 0;
-      let totalMualaf = 0;
-
-      // Akumulasi Al-Qur'an & Jama'ah
+      // 2. Profil Wilayah Binaan
+      let totalMasjid = 0, totalMajelis = 0, totalMuslim = 0, totalNonMuslim = 0, totalMualaf = 0;
       const quranTotals = { belumBisa: 0, iqro: 0, lancar: 0, hafal: 0 };
-      const jamaahTotals = {
-        'Anak-anak': 0,
-        'Remaja': 0,
-        'Ibu-ibu': 0,
-        'Bapak-bapak': 0,
-        'Gabungan': 0,
-        'Lansia / Lainnya': 0
-      };
+      const jamaahTotals = { 'Anak-anak': 0, 'Remaja': 0, 'Ibu-ibu': 0, 'Bapak-bapak': 0, 'Gabungan': 0, 'Lansia / Lainnya': 0 };
 
       latestPerDai.forEach(r => {
         totalMasjid += Number(r.masjidBinaan || 0);
@@ -1393,7 +2005,7 @@
       document.getElementById('stat-non-muslim').textContent = totalNonMuslim.toLocaleString('id-ID');
       document.getElementById('stat-mualaf').textContent = totalMualaf.toLocaleString('id-ID');
 
-      // Render Progress Bars Kemampuan Al-Qur'an
+      // Progress Bar Al-Qur'an
       const quranItems = [
         { label: 'Belum Bisa', val: quranTotals.belumBisa },
         { label: 'Tahap Dasar/Iqro', val: quranTotals.iqro },
@@ -1407,14 +2019,14 @@
           <div class="grid grid-cols-12 items-center gap-3 text-xs sm:text-sm">
             <div class="col-span-5 sm:col-span-4 text-slate-700 font-medium truncate">${item.label}</div>
             <div class="col-span-5 sm:col-span-6 bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
-              <div class="bg-[#2B8A9E] h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              <div class="bg-[#157347] h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
             </div>
             <div class="col-span-2 text-right font-extrabold text-slate-900">${item.val}</div>
           </div>
         `;
       }).join('');
 
-      // Render Progress Bars Kategori Jama'ah
+      // Progress Bar Kategori Jama'ah
       const jamaahItems = Object.entries(jamaahTotals).map(([label, val]) => ({ label, val }));
       const maxJamaah = Math.max(...jamaahItems.map(i => i.val), 1);
       document.getElementById('jamaah-bars-container').innerHTML = jamaahItems.map(item => {
@@ -1423,14 +2035,14 @@
           <div class="grid grid-cols-12 items-center gap-3 text-xs sm:text-sm">
             <div class="col-span-5 sm:col-span-4 text-slate-700 font-medium truncate">${item.label}</div>
             <div class="col-span-5 sm:col-span-6 bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
-              <div class="bg-[#2B8A9E] h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              <div class="bg-[#157347] h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
             </div>
             <div class="col-span-2 text-right font-extrabold text-slate-900">${item.val}</div>
           </div>
         `;
       }).join('');
 
-      // 3. Ringkasan Aksesibilitas, Infrastruktur, dan Lembaga Lokal
+      // 3. Ringkasan Aksesibilitas & Lembaga
       if (latestPerDai.length === 0) {
         document.getElementById('summary-akses').textContent = 'Belum ada data laporan.';
         document.getElementById('summary-infrastruktur').textContent = 'Belum ada data laporan.';
@@ -1462,7 +2074,7 @@
           lembagaSet.size > 0 ? Array.from(lembagaSet).join(', ') : 'Belum ada kolaborasi tercatat';
       }
 
-      // 4. Render Kendala Terbuka
+      // 4. Kendala Terbuka
       const kendalaContainer = document.getElementById('kendala-list-container');
       if (openIssues.length === 0) {
         kendalaContainer.innerHTML = `
@@ -1481,19 +2093,14 @@
                 <span class="mx-1 text-slate-400">—</span>
                 <span class="font-semibold text-rose-800">${escapeHtml(issue.kategoriKendala)}</span>
               </div>
-              <p class="text-sm text-slate-700 mt-1">
-                ${escapeHtml(issue.catatanKendala || 'Tidak ada rincian tambahan.')}
-              </p>
+              <p class="text-sm text-slate-700 mt-1">${escapeHtml(issue.catatanKendala || 'Tidak ada rincian tambahan.')}</p>
               <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-500">
                 <span>Lapor: ${escapeHtml(issue.tanggalLaporan)}</span>
                 <span>·</span>
                 <span>Status:</span>
-                <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-200/80 text-rose-800">
-                  ${escapeHtml(issue.statusKendala || 'Belum')}
-                </span>
+                <span class="px-2.5 py-0.5 rounded-full font-bold bg-rose-200/80 text-rose-800">${escapeHtml(issue.statusKendala || 'Belum')}</span>
               </div>
             </div>
-
             <button
               onclick="resolveIssue('${issue.id}')"
               class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-300 text-xs font-bold shadow-xs transition flex items-center gap-1.5"
@@ -1505,13 +2112,13 @@
         `).join('');
       }
 
-      // 5. Render Tabel Status Terbaru per Dai
+      // 5. Tabel Status Terbaru per Dai
       const tbody = document.getElementById('dai-table-body');
       if (latestPerDai.length === 0) {
         tbody.innerHTML = `
           <tr>
             <td colspan="6" class="py-8 text-center text-slate-400 text-sm">
-              Belum ada laporan masuk. Silakan isi data melalui tab <strong>Input Laporan (Dai)</strong>.
+              Belum ada laporan masuk. Silakan isi data melalui tab <strong>Input Logbook (Dai)</strong>.
             </td>
           </tr>
         `;
@@ -1538,7 +2145,7 @@
               <td class="py-4 px-3 text-slate-700 font-medium">${escapeHtml(dai.tanggalLaporan)}</td>
               <td class="py-4 px-3">
                 <div class="w-36 bg-slate-200 rounded-full h-2.5 overflow-hidden mb-1">
-                  <div class="bg-[#2B8A9E] h-full rounded-full" style="width: ${pct}%"></div>
+                  <div class="bg-[#157347] h-full rounded-full" style="width: ${pct}%"></div>
                 </div>
                 <div class="text-xs text-slate-500 font-medium">${realisasi}/${rencana} (${pct}%)</div>
               </td>
@@ -1546,7 +2153,7 @@
               <td class="py-4 px-3 text-right">
                 <button
                   onclick="openDetailModal('${dai.id}')"
-                  class="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-teal-600 hover:bg-teal-50 text-teal-800 text-xs font-bold transition"
+                  class="px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#157347] hover:bg-emerald-50 text-[#0f5132] text-xs font-bold transition"
                 >
                   Detail
                 </button>
@@ -1555,33 +2162,161 @@
           `;
         }).join('');
       }
+
+      // 6. Render Rekap Kuesioner Evaluasi (78 Butir)
+      renderKuesionerDashboard();
     }
 
-    // Tandai Kendala Selesai
+    // Hitung Rata-rata per Dimensi untuk 1 Responden
+    function computeRespondentDimensionScores(ansObj) {
+      const scores = {};
+      QUESTIONNAIRE_STRUCTURE.forEach(dim => {
+        const items = dim.subgroups.flatMap(sg => sg.items);
+        let sum = 0;
+        let count = 0;
+        items.forEach(it => {
+          if (ansObj[it.id] !== undefined) {
+            sum += Number(ansObj[it.id]);
+            count++;
+          }
+        });
+        scores[dim.dimId] = count > 0 ? sum / count : 0;
+      });
+
+      // Rata-rata gabungan D1+D2+D3 (Result)
+      const resultItems = QUESTIONNAIRE_STRUCTURE
+        .filter(d => ['output', 'outcome', 'impact'].includes(d.dimId))
+        .flatMap(d => d.subgroups.flatMap(sg => sg.items));
+      let rSum = 0, rCount = 0;
+      resultItems.forEach(it => {
+        if (ansObj[it.id] !== undefined) { rSum += Number(ansObj[it.id]); rCount++; }
+      });
+      scores.resultAll = rCount > 0 ? rSum / rCount : 0;
+
+      // Rata-rata keseluruhan 78 butir
+      let totalSum = 0, totalCount = 0;
+      ALL_QUESTION_ITEMS.forEach(it => {
+        if (ansObj[it.id] !== undefined) { totalSum += Number(ansObj[it.id]); totalCount++; }
+      });
+      scores.overall = totalCount > 0 ? totalSum / totalCount : 0;
+
+      return scores;
+    }
+
+    function getScorePredicate(avg) {
+      if (avg <= 0) return '-';
+      if (avg >= 4.21) return 'Sangat Baik';
+      if (avg >= 3.41) return 'Baik';
+      if (avg >= 2.61) return 'Cukup';
+      return 'Perlu Peningkatan';
+    }
+
+    function renderKuesionerDashboard() {
+      const count = questionnaires.length;
+      document.getElementById('q-stat-responden').textContent = count;
+
+      if (count === 0) {
+        document.getElementById('q-stat-avg-total').innerHTML = `0.00 <span class="text-sm font-semibold text-slate-400">/ 5.00</span>`;
+        document.getElementById('q-stat-predikat').textContent = '-';
+        document.getElementById('q-dimension-bars').innerHTML = `<p class="text-xs text-slate-400">Belum ada data kuesioner masuk.</p>`;
+        document.getElementById('kuesioner-table-body').innerHTML = `
+          <tr>
+            <td colspan="9" class="py-8 text-center text-slate-400 text-sm">
+              Belum ada responden kuesioner. Silakan isi melalui tab <strong>Kuesioner Evaluasi (Dai)</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const allDimSums = { context: 0, input: 0, implementation: 0, output: 0, outcome: 0, impact: 0, feedback: 0 };
+      let grandSum = 0;
+
+      const enrichedList = questionnaires.map(q => {
+        const s = computeRespondentDimensionScores(q.answers || {});
+        Object.keys(allDimSums).forEach(k => { allDimSums[k] += s[k]; });
+        grandSum += s.overall;
+        return { ...q, scores: s };
+      });
+
+      const grandAvg = grandSum / count;
+      document.getElementById('q-stat-avg-total').innerHTML = `${grandAvg.toFixed(2)} <span class="text-sm font-semibold text-slate-400">/ 5.00</span>`;
+      document.getElementById('q-stat-predikat').textContent = getScorePredicate(grandAvg);
+
+      // Grafik Batang Horizontal per Dimensi
+      document.getElementById('q-dimension-bars').innerHTML = QUESTIONNAIRE_STRUCTURE.map(dim => {
+        const avg = allDimSums[dim.dimId] / count;
+        const pct = Math.round((avg / 5) * 100);
+        return `
+          <div class="grid grid-cols-12 items-center gap-3 text-xs sm:text-sm">
+            <div class="col-span-5 sm:col-span-4 text-slate-700 font-bold truncate">${escapeHtml(dim.title)}</div>
+            <div class="col-span-5 sm:col-span-6 bg-slate-200/80 rounded-full h-3 overflow-hidden">
+              <div class="bg-gradient-to-r from-[#0f5132] to-[#d4a017] h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+            <div class="col-span-2 text-right font-extrabold text-[#0f5132]">${avg.toFixed(2)}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Tabel Ringkasan per Responden
+      document.getElementById('kuesioner-table-body').innerHTML = enrichedList.map(q => {
+        const s = q.scores;
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-2.5 font-bold text-slate-900">${escapeHtml(q.namaDai)}</td>
+            <td class="py-3.5 px-2.5">
+              <div class="text-slate-700">${escapeHtml(q.lokasi)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(q.angkatan)} · ${escapeHtml(q.lamaBertugas)} thn</div>
+            </td>
+            <td class="py-3.5 px-2.5 text-center font-semibold text-slate-700">${s.context.toFixed(2)}</td>
+            <td class="py-3.5 px-2.5 text-center font-semibold text-slate-700">${s.input.toFixed(2)}</td>
+            <td class="py-3.5 px-2.5 text-center font-semibold text-slate-700">${s.implementation.toFixed(2)}</td>
+            <td class="py-3.5 px-2.5 text-center font-semibold text-slate-700">${s.resultAll.toFixed(2)}</td>
+            <td class="py-3.5 px-2.5 text-center font-semibold text-slate-700">${s.feedback.toFixed(2)}</td>
+            <td class="py-3.5 px-2.5 text-center">
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-[#0f5132]">
+                ${s.overall.toFixed(2)}
+              </span>
+            </td>
+            <td class="py-3.5 px-2.5 text-right">
+              <button
+                onclick="openKuesionerModal('${q.id}')"
+                class="px-3 py-1.5 rounded-lg border border-amber-300 hover:bg-amber-50 text-amber-900 text-xs font-bold transition"
+              >
+                Lihat 78 Butir
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // AKSI TAMBAHAN: RESOLVE ISSUE, MODAL DETAIL, EXPORT CSV, RESET DATA
+    // =========================================================================
     function resolveIssue(id) {
       const idx = reports.findIndex(r => r.id === id);
       if (idx !== -1) {
         reports[idx].statusKendala = 'Selesai';
-        saveReports();
+        saveLogbooks();
         renderDashboard();
         showToast(`Status kendala Dai ${reports[idx].namaDai} ditandai Selesai.`, 'success');
       }
     }
 
-    // Buka Modal Detail Lengkap A-E
     function openDetailModal(id) {
       const rep = reports.find(r => r.id === id);
       if (!rep) return;
 
+      document.getElementById('modal-subtitle').textContent = 'Rincian Logbook Kegiatan Dai';
       document.getElementById('modal-title').textContent = `${rep.namaDai} — ${rep.kabKota} (${rep.tanggalLaporan})`;
 
       const q = rep.quran || { belumBisa: 0, iqro: 0, lancar: 0, hafal: 0 };
       const j = rep.jumlahJamaahDetail || {};
 
       document.getElementById('modal-body').innerHTML = `
-        <!-- Bagian A -->
-        <div class="rounded-xl border border-slate-200 p-4 bg-[#FDFBF7]">
-          <h4 class="font-bold text-emerald-900 mb-2 border-b border-slate-200 pb-1.5">A. Identitas Lokasi Penempatan</h4>
+        <div class="rounded-xl border border-slate-200 p-4 bg-[#faf8f2]">
+          <h4 class="font-bold text-[#0f5132] mb-2 border-b border-slate-200 pb-1.5">A. Identitas Lokasi Penempatan</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
             <div><span class="text-slate-500">Nama Dai:</span> <strong>${escapeHtml(rep.namaDai)}</strong> (${escapeHtml(rep.jenisKelamin || '-')})</div>
             <div><span class="text-slate-500">Kluster:</span> <strong>${escapeHtml((rep.kluster || []).join(', ') || '-')}</strong></div>
@@ -1593,9 +2328,8 @@
           </div>
         </div>
 
-        <!-- Bagian B -->
-        <div class="rounded-xl border border-slate-200 p-4 bg-[#FDFBF7]">
-          <h4 class="font-bold text-emerald-900 mb-2 border-b border-slate-200 pb-1.5">B. Profil Wilayah Binaan</h4>
+        <div class="rounded-xl border border-slate-200 p-4 bg-[#faf8f2]">
+          <h4 class="font-bold text-[#0f5132] mb-2 border-b border-slate-200 pb-1.5">B. Profil Wilayah Binaan</h4>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs sm:text-sm mb-2">
             <div><span class="text-slate-500">Muslim:</span> <strong>${rep.pendudukMuslim}</strong> jiwa</div>
             <div><span class="text-slate-500">Non-Muslim:</span> <strong>${rep.pendudukNonMuslim}</strong> jiwa</div>
@@ -1611,10 +2345,9 @@
           </div>
         </div>
 
-        <!-- Bagian C & D -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-xl border border-slate-200 p-4 bg-[#FDFBF7]">
-            <h4 class="font-bold text-emerald-900 mb-2 border-b border-slate-200 pb-1.5">C. Aksesibilitas Wilayah</h4>
+          <div class="rounded-xl border border-slate-200 p-4 bg-[#faf8f2]">
+            <h4 class="font-bold text-[#0f5132] mb-2 border-b border-slate-200 pb-1.5">C. Aksesibilitas Wilayah</h4>
             <div class="space-y-1 text-xs sm:text-sm">
               <div><span class="text-slate-500">Akses Lokasi:</span> <strong>${escapeHtml(rep.aksesLokasi)}</strong> ${rep.catatanAkses ? `(${escapeHtml(rep.catatanAkses)})` : ''}</div>
               <div><span class="text-slate-500">Transportasi:</span> ${escapeHtml([...(rep.transportasi || []), rep.transportasiLainnya].filter(Boolean).join(', ') || '-')}</div>
@@ -1623,8 +2356,8 @@
             </div>
           </div>
 
-          <div class="rounded-xl border border-slate-200 p-4 bg-[#FDFBF7]">
-            <h4 class="font-bold text-emerald-900 mb-2 border-b border-slate-200 pb-1.5">D. Dukungan Sosial & Lembaga</h4>
+          <div class="rounded-xl border border-slate-200 p-4 bg-[#faf8f2]">
+            <h4 class="font-bold text-[#0f5132] mb-2 border-b border-slate-200 pb-1.5">D. Dukungan Sosial & Lembaga</h4>
             <div class="space-y-1 text-xs sm:text-sm">
               <div><span class="text-slate-500">Tokoh Pendamping:</span> <strong>${escapeHtml(rep.tokohLokalAda)}</strong> ${rep.tokohLokalDetail ? `— ${escapeHtml(rep.tokohLokalDetail)}` : ''}</div>
               <div><span class="text-slate-500">Kolaborasi Lembaga:</span> ${escapeHtml((rep.lembagaKolaborasi || []).join(', ') || '-')}</div>
@@ -1632,9 +2365,8 @@
           </div>
         </div>
 
-        <!-- Bagian E -->
-        <div class="rounded-xl border border-slate-200 p-4 bg-[#FDFBF7]">
-          <h4 class="font-bold text-emerald-900 mb-2 border-b border-slate-200 pb-1.5">E. Kendala dan Catatan Evaluasi</h4>
+        <div class="rounded-xl border border-slate-200 p-4 bg-[#faf8f2]">
+          <h4 class="font-bold text-[#0f5132] mb-2 border-b border-slate-200 pb-1.5">E. Kendala dan Catatan Evaluasi</h4>
           <div class="space-y-1.5 text-xs sm:text-sm">
             <div><span class="text-slate-500">Kategori Kendala:</span> <strong>${escapeHtml(rep.kategoriKendala)}</strong> (Status: <strong>${escapeHtml(rep.statusKendala)}</strong>)</div>
             <div><span class="text-slate-500">Uraian Kendala:</span> ${escapeHtml(rep.catatanKendala || '-')}</div>
@@ -1646,14 +2378,60 @@
       document.getElementById('detail-modal').classList.remove('hidden');
     }
 
+    function openKuesionerModal(id) {
+      const q = questionnaires.find(item => item.id === id);
+      if (!q) return;
+
+      const scores = computeRespondentDimensionScores(q.answers || {});
+      document.getElementById('modal-subtitle').textContent = 'Rincian Jawaban 78 Butir Kuesioner Evaluasi';
+      document.getElementById('modal-title').textContent = `${q.namaDai} — ${q.lokasi} (Skor: ${scores.overall.toFixed(2)})`;
+
+      const sectionsHtml = QUESTIONNAIRE_STRUCTURE.map(dim => {
+        const rows = dim.subgroups.flatMap(sg => sg.items).map(it => {
+          const val = q.answers[it.id] ?? '-';
+          return `
+            <div class="flex items-start justify-between gap-3 py-2 border-b border-slate-100 last:border-b-0 text-xs">
+              <div>
+                <span class="font-bold text-[#0f5132] mr-1.5">${it.id}.</span>
+                <span class="text-slate-700">${escapeHtml(it.text)}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-[#0f5132] font-extrabold shrink-0">${val}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-xl border border-slate-200 p-4 bg-[#faf8f2]">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2">
+              <h4 class="font-bold text-[#0f5132] text-sm">${escapeHtml(dim.title)}</h4>
+              <span class="text-xs font-extrabold text-[#d4a017]">Rata-rata: ${scores[dim.dimId].toFixed(2)}</span>
+            </div>
+            <div>${rows}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-emerald-50/60 border border-emerald-200 rounded-xl p-3.5 text-xs">
+          <div><span class="text-slate-500 block">Nama Dai</span><strong>${escapeHtml(q.namaDai)}</strong></div>
+          <div><span class="text-slate-500 block">Lokasi</span><strong>${escapeHtml(q.lokasi)}</strong></div>
+          <div><span class="text-slate-500 block">Angkatan</span><strong>${escapeHtml(q.angkatan)}</strong></div>
+          <div><span class="text-slate-500 block">Lama Bertugas</span><strong>${escapeHtml(q.lamaBertugas)} tahun</strong></div>
+        </div>
+        ${sectionsHtml}
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
     function closeModal() {
       document.getElementById('detail-modal').classList.add('hidden');
     }
 
-    // Export Data ke File CSV
+    // Export CSV Logbook
     function exportToCSV() {
       if (reports.length === 0) {
-        showToast('Tidak ada data untuk diunduh.', 'error');
+        showToast('Tidak ada data logbook untuk diunduh.', 'error');
         return;
       }
 
@@ -1670,67 +2448,71 @@
       const rows = reports.map(r => {
         const q = r.quran || {};
         return [
-          r.tanggalLaporan,
-          r.namaDai,
-          r.jenisKelamin,
-          (r.kluster || []).join('; '),
-          r.kecamatan,
-          r.kabKota,
-          r.provinsi,
+          r.tanggalLaporan, r.namaDai, r.jenisKelamin, (r.kluster || []).join('; '), r.kecamatan, r.kabKota, r.provinsi,
           [...(r.kegiatanRutin || []), r.kegiatanLainnya].filter(Boolean).join('; '),
-          r.rencanaKegiatan,
-          r.realisasiKegiatan,
-          r.pendudukMuslim,
-          r.pendudukNonMuslim,
-          r.pendudukDiislamkan,
-          r.masjidBinaan,
-          r.majelisTaklim,
-          r.jumlahShaf,
-          q.belumBisa || 0,
-          q.iqro || 0,
-          q.lancar || 0,
-          q.hafal || 0,
-          r.aksesLokasi,
-          r.catatanAkses,
-          [...(r.transportasi || []), r.transportasiLainnya].filter(Boolean).join('; '),
-          r.sinyal,
-          r.jaringanOperator,
-          r.listrik,
-          r.airBersih,
-          r.tokohLokalAda,
-          r.tokohLokalDetail,
-          (r.lembagaKolaborasi || []).join('; '),
-          r.kategoriKendala,
-          r.catatanKendala,
-          r.statusKendala,
-          r.catatanUmum
+          r.rencanaKegiatan, r.realisasiKegiatan,
+          r.pendudukMuslim, r.pendudukNonMuslim, r.pendudukDiislamkan, r.masjidBinaan, r.majelisTaklim, r.jumlahShaf,
+          q.belumBisa || 0, q.iqro || 0, q.lancar || 0, q.hafal || 0,
+          r.aksesLokasi, r.catatanAkses, [...(r.transportasi || []), r.transportasiLainnya].filter(Boolean).join('; '),
+          r.sinyal, r.jaringanOperator, r.listrik, r.airBersih,
+          r.tokohLokalAda, r.tokohLokalDetail, (r.lembagaKolaborasi || []).join('; '),
+          r.kategoriKendala, r.catatanKendala, r.statusKendala, r.catatanUmum
         ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(',');
       });
 
-      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
+      downloadCSVBlob('\uFEFF' + [headers.join(','), ...rows].join('\n'), `Logbook_Dai_DDII_${new Date().toISOString().split('T')[0]}.csv`);
+      showToast('File CSV Logbook berhasil diunduh!', 'success');
+    }
 
+    // Export CSV Kuesioner 78 Butir
+    function exportKuesionerToCSV() {
+      if (questionnaires.length === 0) {
+        showToast('Tidak ada data kuesioner untuk diunduh.', 'error');
+        return;
+      }
+
+      const itemIds = ALL_QUESTION_ITEMS.map(it => it.id);
+      const headers = [
+        'Tanggal Isi', 'Nama Dai', 'Lokasi Penempatan', 'Angkatan/Tahun', 'Lama Bertugas (Tahun)',
+        'Rata-rata Context', 'Rata-rata Input', 'Rata-rata Implementation', 'Rata-rata Output', 'Rata-rata Outcome', 'Rata-rata Impact', 'Rata-rata Feedback', 'Rata-rata Keseluruhan',
+        ...itemIds
+      ];
+
+      const rows = questionnaires.map(q => {
+        const s = computeRespondentDimensionScores(q.answers || {});
+        return [
+          q.submittedAt, q.namaDai, q.lokasi, q.angkatan, q.lamaBertugas,
+          s.context.toFixed(2), s.input.toFixed(2), s.implementation.toFixed(2),
+          s.output.toFixed(2), s.outcome.toFixed(2), s.impact.toFixed(2), s.feedback.toFixed(2), s.overall.toFixed(2),
+          ...itemIds.map(id => q.answers[id] ?? '')
+        ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(',');
+      });
+
+      downloadCSVBlob('\uFEFF' + [headers.join(','), ...rows].join('\n'), `Kuesioner_Evaluasi_Dai_DDII_${new Date().toISOString().split('T')[0]}.csv`);
+      showToast('File CSV Kuesioner (78 Butir) berhasil diunduh!', 'success');
+    }
+
+    function downloadCSVBlob(content, filename) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Logbook_Dai_Pengabdian_${new Date().toISOString().split('T')[0]}.csv`;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-
-      showToast('File CSV berhasil diunduh!', 'success');
     }
 
-    // Reset ke Data Contoh Awal
     function resetSampleData() {
-      reports = [...INITIAL_SAMPLE_DATA];
-      saveReports();
+      reports = [...INITIAL_LOGBOOK_DATA];
+      questionnaires = [...INITIAL_KUESIONER_DATA];
+      saveLogbooks();
+      saveQuestionnaires();
       renderDashboard();
       showToast('Data berhasil dikembalikan ke data contoh awal.', 'success');
     }
 
-    // Hapus Semua Data (Tanpa window.confirm)
     let clearConfirmTimeout = null;
     let isConfirmingClear = false;
 
@@ -1738,33 +2520,32 @@
       if (!isConfirmingClear) {
         isConfirmingClear = true;
         showToast('Klik tombol "Hapus Semua Data" sekali lagi dalam 4 detik untuk mengonfirmasi.', 'warning');
-        clearConfirmTimeout = setTimeout(() => {
-          isConfirmingClear = false;
-        }, 4000);
+        clearConfirmTimeout = setTimeout(() => { isConfirmingClear = false; }, 4000);
         return;
       }
 
       clearTimeout(clearConfirmTimeout);
       isConfirmingClear = false;
       reports = [];
-      saveReports();
+      questionnaires = [];
+      saveLogbooks();
+      saveQuestionnaires();
       renderDashboard();
-      showToast('Seluruh data laporan telah dibersihkan.', 'success');
+      showToast('Seluruh data logbook dan kuesioner telah dibersihkan.', 'success');
     }
 
-    // Sistem Notifikasi Toast
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
 
       const styles = {
-        success: 'bg-emerald-900 text-white border-emerald-500',
+        success: 'bg-[#0f5132] text-white border-[#d4a017]',
         error: 'bg-rose-800 text-white border-rose-400',
         warning: 'bg-amber-700 text-white border-amber-300'
       };
 
       const icons = {
-        success: 'fa-circle-check text-emerald-300',
+        success: 'fa-circle-check text-amber-300',
         error: 'fa-circle-exclamation text-rose-200',
         warning: 'fa-triangle-exclamation text-amber-200'
       };
@@ -1783,7 +2564,6 @@
       }, 3500);
     }
 
-    // Escape HTML untuk mencegah XSS
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
