@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logbook & Dashboard Dai Pengabdian — Model IDEM</title>
+<style>
+  :root{
+    --bg:#f4f7f8; --card:#ffffff; --text:#1a2b30; --muted:#5c7178;
+    --navy:#1F4E5F; --navy-d:#163a47; --accent:#3f8fa8; --line:#e2e8ea;
+    --good:#2f9e5e; --warn:#d68a1e; --bad:#c94b3f;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1a1d; --card:#16262b; --text:#e7eef0; --muted:#9bb0b6;
+      --navy:#2E6E85; --navy-d:#1F4E5F; --accent:#5fb3cc; --line:#233539;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1a1d; --card:#16262b; --text:#e7eef0; --muted:#9bb0b6;
+    --navy:#2E6E85; --navy-d:#1F4E5F; --accent:#5fb3cc; --line:#233539;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+  header{background:var(--navy);color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-top,0px));position:sticky;top:0;z-index:10;}
+  header h1{margin:0;font-size:16px;font-weight:700;}
+  header p{margin:2px 0 0;font-size:12px;opacity:.85;}
+  nav{display:flex;gap:6px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:56px;z-index:9;overflow-x:auto;}
+  nav button{border:none;background:transparent;color:var(--muted);padding:8px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  nav button.active{background:var(--navy);color:#fff;}
+  main{max-width:900px;margin:0 auto;padding:16px;padding-bottom:60px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;}
+  .card h2{margin:0 0 10px;font-size:15px;color:var(--navy);}
+  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;font-weight:600;}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;font-family:inherit;}
+  textarea{min-height:60px;resize:vertical;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:520px){.row2{grid-template-columns:1fr;}}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border:none;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;}
+  .btn:active{background:var(--navy-d);}
+  .btn:disabled{opacity:.5;}
+  .msg{font-size:13px;margin-top:8px;padding:8px 10px;border-radius:8px;}
+  .msg.ok{background:rgba(47,158,94,.12);color:var(--good);}
+  .msg.err{background:rgba(201,75,63,.12);color:var(--bad);}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  @media (min-width:600px){.stats{grid-template-columns:repeat(4,1fr);}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;}
+  .stat .num{font-size:24px;font-weight:800;color:var(--navy);}
+  .stat .lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;}
+  .bar-wrap{background:var(--line);border-radius:5px;height:8px;width:100%;overflow:hidden;}
+  .bar{height:100%;background:var(--accent);}
+  .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;}
+  .badge.open{background:rgba(201,75,63,.15);color:var(--bad);}
+  .badge.closed{background:rgba(47,158,94,.15);color:var(--good);}
+  .badge.progress{background:rgba(214,138,30,.15);color:var(--warn);}
+  .empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;}
+  .scrollx{overflow-x:auto;}
+  .kendala-item{border-left:3px solid var(--bad);padding:8px 10px;margin-bottom:8px;background:rgba(201,75,63,.06);border-radius:0 8px 8px 0;font-size:13px;}
+  .kendala-item .meta{color:var(--muted);font-size:11px;margin-top:3px;}
+  .jrow{display:grid;grid-template-columns:1fr 90px 32px;gap:6px;margin-top:8px;align-items:center;}
+  .jrow input[type=text]{font-size:13px;}
+  .jrow button{background:none;border:1px solid var(--line);border-radius:6px;color:var(--bad);cursor:pointer;height:36px;}
+  .profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  @media (min-width:600px){.profile-grid{grid-template-columns:repeat(4,1fr);}}
+  .qbar-row{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px;}
+  .qbar-row .lbl2{width:130px;flex-shrink:0;color:var(--muted);}
+  .qbar-row .val{width:40px;text-align:right;flex-shrink:0;font-weight:700;}
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 Logbook Dai Pengabdian</h1>
+  <p>Model IDEM — monitoring kegiatan real-time</p>
+</header>
+<nav>
+  <button id="tabInput" class="active">Input Laporan (Dai)</button>
+  <button id="tabDash">Dashboard (Pengelola)</button>
+</nav>
+<main>
+
+  <section id="viewInput">
+    <div class="card">
+      <h2>Laporan Kegiatan Berkala</h2>
+      <label>Nama Dai</label>
+      <input id="f_nama" type="text" placeholder="Nama lengkap">
+      <div class="row2">
+        <div><label>Lokasi Penempatan</label><input id="f_lokasi" type="text" placeholder="Desa/Kecamatan"></div>
+        <div><label>Angkatan/Tahun</label><input id="f_angkatan" type="text" placeholder="mis. Angkatan 2026"></div>
+      </div>
+      <label>Tanggal Laporan</label>
+      <input id="f_tanggal" type="date">
+      <div class="row2">
+        <div><label>Rencana Kegiatan (periode ini)</label><input id="f_rencana" type="number" min="0" placeholder="mis. 4"></div>
+        <div><label>Realisasi Kegiatan (periode ini)</label><input id="f_realisasi" type="number" min="0" placeholder="mis. 3"></div>
+      </div>
+      <label>Total Peserta/Masyarakat Hadir</label>
+      <input id="f_peserta" type="number" min="0" placeholder="jumlah orang">
+    </div>
+
+    <div class="card">
+      <h2>Profil Wilayah Binaan (kondisi terkini)</h2>
+      <div class="row2">
+        <div><label>Jumlah Masjid Binaan</label><input id="f_masjid" type="number" min="0" placeholder="mis. 3"></div>
+        <div><label>Jumlah Majelis Taklim Binaan</label><input id="f_majelis" type="number" min="0" placeholder="mis. 5"></div>
+      </div>
+      <div class="row2">
+        <div><label>Jumlah Penduduk Muslim</label><input id="f_muslim" type="number" min="0" placeholder="jiwa"></div>
+        <div><label>Jumlah Penduduk Non-Muslim</label><input id="f_nonmuslim" type="number" min="0" placeholder="jiwa"></div>
+      </div>
+      <label>Penduduk yang Berhasil Diislamkan (kumulatif)</label>
+      <input id="f_muallaf" type="number" min="0" placeholder="jiwa">
+
+      <label style="margin-top:16px;">Kemampuan Membaca Al-Qur'an Masyarakat (jumlah orang per kategori)</label>
+      <div class="row2">
+        <div><label style="margin-top:4px;">Belum Bisa Membaca</label><input id="f_q_belum" type="number" min="0" placeholder="0"></div>
+        <div><label style="margin-top:4px;">Tahap Dasar/Iqro</label><input id="f_q_dasar" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="row2">
+        <div><label style="margin-top:4px;">Lancar (belum tajwid)</label><input id="f_q_lancar" type="number" min="0" placeholder="0"></div>
+        <div><label style="margin-top:4px;">Lancar & Tajwid</label><input id="f_q_tajwid" type="number" min="0" placeholder="0"></div>
+      </div>
+
+      <label style="margin-top:16px;">Kategori Jama'ah yang Dibina & Jumlah</label>
+      <div id="jamaahRows"></div>
+      <button type="button" class="btn" id="btnAddJamaah" style="background:var(--accent);margin-top:6px;padding:8px 14px;font-size:13px;">+ Tambah Kategori Jama'ah</button>
+    </div>
+
+    <div class="card">
+      <h2>Kendala & Catatan</h2>
+      <label>Kategori Kendala</label>
+      <select id="f_kategori">
+        <option value="Tidak ada">Tidak ada kendala</option>
+        <option value="Teknis">Teknis (sarana/transport/dana)</option>
+        <option value="Sosial">Sosial-budaya</option>
+        <option value="Kesehatan">Kesehatan</option>
+        <option value="Keamanan">Keamanan</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+      <label>Deskripsi Kendala (jika ada)</label>
+      <textarea id="f_deskripsi" placeholder="Jelaskan singkat kendala yang dihadapi"></textarea>
+      <label>Status Tindak Lanjut Kendala Sebelumnya</label>
+      <select id="f_status">
+        <option value="Tidak ada">Tidak ada kendala berjalan</option>
+        <option value="Belum">Belum ditindaklanjuti</option>
+        <option value="Proses">Sedang berjalan</option>
+        <option value="Selesai">Selesai</option>
+      </select>
+      <label>Catatan Tambahan</label>
+      <textarea id="f_catatan" placeholder="Highlight kegiatan, dokumentasi, dsb."></textarea>
+      <button class="btn" id="btnSubmit">Kirim Laporan</button>
+      <div id="submitMsg"></div>
+    </div>
+  </section>
+
+  <section id="viewDash" style="display:none;">
+    <div class="stats" id="statCards"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;">🕌 Profil Wilayah Binaan (akumulasi, data terbaru per Dai)</h2>
+        <button class="btn" id="btnDownload" style="margin:0;padding:8px 14px;font-size:13px;">⬇ Unduh Data (CSV)</button>
+      </div>
+      <div class="profile-grid" id="profileCards" style="margin-top:12px;"></div>
+      <div class="row2" style="margin-top:14px;">
+        <div>
+          <label style="margin:0 0 6px;">Kemampuan Membaca Al-Qur'an</label>
+          <div id="quranBars"></div>
+        </div>
+        <div>
+          <label style="margin:0 0 6px;">Kategori Jama'ah Dibina</label>
+          <div id="jamaahBars"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚠️ Kendala Terbuka</h2>
+      <div id="kendalaList"><p class="empty">Memuat…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>Status Terbaru per Dai</h2>
+      <div class="scrollx"><table id="daiTable"><thead>
+        <tr><th>Dai</th><th>Lokasi</th><th>Lapor Terakhir</th><th>Capaian</th><th>Kendala</th></tr>
+      </thead><tbody></tbody></table></div>
+      <div id="dashEmpty" class="empty" style="display:none;">Belum ada laporan masuk.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const todayISO = () => new Date().toISOString().slice(0,10);
+  $('f_tanggal').value = todayISO();
+
+  // ---- Jama'ah dynamic rows ----
+  const JAMAAH_PRESET = ['Anak-anak','Remaja/Pemuda','Ibu-ibu/Muslimah','Bapak-bapak','Lansia','Muallaf','Lainnya'];
+  function addJamaahRow(kategori, jumlah){
+    const row = document.createElement('div');
+    row.className = 'jrow';
+    const opts = JAMAAH_PRESET.map(k => `<option value="${k}" ${k===kategori?'selected':''}>${k}</option>`).join('');
+    row.innerHTML = `
+      <select class="j_kategori">${opts}</select>
+      <input class="j_jumlah" type="number" min="0" placeholder="jumlah" value="${jumlah||''}">
+      <button type="button" class="j_remove" title="Hapus">✕</button>
+    `;
+    row.querySelector('.j_remove').onclick = () => row.remove();
+    $('jamaahRows').appendChild(row);
+  }
+  $('btnAddJamaah').onclick = () => addJamaahRow();
+  addJamaahRow('Anak-anak');
+  addJamaahRow('Ibu-ibu/Muslimah');
+
+  function collectJamaah(){
+    return Array.from(document.querySelectorAll('#jamaahRows .jrow')).map(row => ({
+      kategori: row.querySelector('.j_kategori').value,
+      jumlah: Number(row.querySelector('.j_jumlah').value) || 0
+    })).filter(j => j.jumlah > 0);
+  }
+
+  // ---- Tabs ----
+  $('tabInput').onclick = () => { $('viewInput').style.display=''; $('viewDash').style.display='none'; $('tabInput').classList.add('active'); $('tabDash').classList.remove('active'); };
+  $('tabDash').onclick = () => { $('viewDash').style.display=''; $('viewInput').style.display='none'; $('tabDash').classList.add('active'); $('tabInput').classList.remove('active'); };
+
+  // ---- DB wiring ----
+  let db = null;
+  let lastEntries = [];
+  (async () => {
+    try {
+      db = await window.claude.use('db');
+    } catch(e) { db = null; }
+    if (!db) {
+      $('submitMsg').innerHTML = '<div class="msg err">Penyimpanan data tidak tersedia di tampilan ini.</div>';
+      $('btnSubmit').disabled = true;
+      return;
+    }
+    subscribeDashboard();
+  })();
+
+  let downloadsCap = null;
+  (async () => {
+    try { downloadsCap = await window.claude.use('downloads'); } catch(e) { downloadsCap = null; }
+    if (!downloadsCap) $('btnDownload').style.display = 'none';
+  })();
+
+  $('btnDownload').onclick = async () => {
+    if (!downloadsCap || !lastEntries.length) return;
+    const cols = ['nama','lokasi','angkatan','tanggal','rencana','realisasi','peserta',
+      'masjidBinaan','majelisTaklimBinaan','pendudukMuslim','pendudukNonMuslim','pendudukDiislamkan',
+      'quran_belum','quran_dasar','quran_lancar','quran_tajwid','jamaah','kategoriKendala','deskripsiKendala',
+      'statusTindakLanjut','catatan'];
+    const csvRows = [cols.join(',')];
+    lastEntries.forEach(e => {
+      const jamaahStr = (e.jamaah||[]).map(j => j.kategori+':'+j.jumlah).join(' | ');
+      const vals = [
+        e.nama, e.lokasi, e.angkatan, e.tanggal, e.rencana, e.realisasi, e.peserta,
+        e.masjidBinaan, e.majelisTaklimBinaan, e.pendudukMuslim, e.pendudukNonMuslim, e.pendudukDiislamkan,
+        (e.quran&&e.quran.belum)||0, (e.quran&&e.quran.dasar)||0, (e.quran&&e.quran.lancar)||0, (e.quran&&e.quran.tajwid)||0,
+        jamaahStr, e.kategori, e.deskripsi, e.statusTindakLanjut, e.catatan
+      ].map(v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"');
+      csvRows.push(vals.join(','));
+    });
+    const csv = '\uFEFF' + csvRows.join('\r\n');
+    try {
+      await downloadsCap.save({ filename: 'logbook_dai_pengabdian_'+todayISO()+'.csv', data: csv });
+    } catch(e) {}
+  };
+
+  // ---- Submit form ----
+  $('btnSubmit').onclick = async () => {
+    if (!db) return;
+    const nama = $('f_nama').value.trim();
+    const lokasi = $('f_lokasi').value.trim();
+    if (!nama || !lokasi) {
+      $('submitMsg').innerHTML = '<div class="msg err">Nama dan lokasi wajib diisi.</div>';
+      return;
+    }
+    const entry = {
+      nama, lokasi,
+      angkatan: $('f_angkatan').value.trim(),
+      tanggal: $('f_tanggal').value || todayISO(),
+      rencana: Number($('f_rencana').value)||0,
+      realisasi: Number($('f_realisasi').value)||0,
+      peserta: Number($('f_peserta').value)||0,
+      masjidBinaan: Number($('f_masjid').value)||0,
+      majelisTaklimBinaan: Number($('f_majelis').value)||0,
+      pendudukMuslim: Number($('f_muslim').value)||0,
+      pendudukNonMuslim: Number($('f_nonmuslim').value)||0,
+      pendudukDiislamkan: Number($('f_muallaf').value)||0,
+      quran: {
+        belum: Number($('f_q_belum').value)||0,
+        dasar: Number($('f_q_dasar').value)||0,
+        lancar: Number($('f_q_lancar').value)||0,
+        tajwid: Number($('f_q_tajwid').value)||0
+      },
+      jamaah: collectJamaah(),
+      kategori: $('f_kategori').value,
+      deskripsi: $('f_deskripsi').value.trim(),
+      statusTindakLanjut: $('f_status').value,
+      catatan: $('f_catatan').value.trim(),
+      createdAt: Date.now()
+    };
+    $('btnSubmit').disabled = true;
+    try {
+      await db.collection('logbook').add(entry);
+      $('submitMsg').innerHTML = '<div class="msg ok">Laporan terkirim. Dashboard pengelola akan terupdate otomatis.</div>';
+      ['f_rencana','f_realisasi','f_peserta','f_masjid','f_majelis','f_muslim','f_nonmuslim','f_muallaf',
+       'f_q_belum','f_q_dasar','f_q_lancar','f_q_tajwid','f_deskripsi','f_catatan'].forEach(id => $(id).value='');
+      $('f_kategori').value='Tidak ada'; $('f_status').value='Tidak ada';
+      $('jamaahRows').innerHTML=''; addJamaahRow('Anak-anak'); addJamaahRow('Ibu-ibu/Muslimah');
+    } catch(e) {
+      $('submitMsg').innerHTML = '<div class="msg err">Gagal mengirim laporan. Coba lagi.</div>';
+    }
+    $('btnSubmit').disabled = false;
+  };
+
+  // ---- Dashboard ----
+  function subscribeDashboard(){
+    try {
+      db.collection('logbook').orderBy('createdAt','desc').limit(500).onSnapshot(
+        snap => {
+          const entries = snap.docs.map(d => d.data());
+          renderDashboard(entries);
+        },
+        err => { $('dashEmpty').style.display=''; $('dashEmpty').textContent='Gagal memuat data dashboard.'; }
+      );
+    } catch(e) {}
+  }
+
+  function renderDashboard(entries){
+    lastEntries = entries;
+    const tbody = document.querySelector('#daiTable tbody');
+    tbody.innerHTML = '';
+    if (!entries.length) {
+      $('statCards').innerHTML = '';
+      $('dashEmpty').style.display = '';
+      $('kendalaList').innerHTML = '<p class="empty">Belum ada laporan.</p>';
+      $('profileCards').innerHTML = '';
+      $('quranBars').innerHTML = '';
+      $('jamaahBars').innerHTML = '';
+      return;
+    }
+    $('dashEmpty').style.display = 'none';
+
+    const now = new Date();
+    const thisMonthKey = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+    const entriesThisMonth = entries.filter(e => (e.tanggal||'').slice(0,7) === thisMonthKey);
+
+    const daiSet = new Set(entries.map(e => e.nama));
+    const totalRencana = entriesThisMonth.reduce((s,e)=>s+(e.rencana||0),0);
+    const totalRealisasi = entriesThisMonth.reduce((s,e)=>s+(e.realisasi||0),0);
+    const capaian = totalRencana>0 ? Math.round(totalRealisasi/totalRencana*100) : 0;
+    const kendalaTerbuka = entries.filter(e => e.kategori && e.kategori!=='Tidak ada' && e.statusTindakLanjut!=='Selesai');
+
+    // latest per dai (used by profile aggregates and the status table)
+    const latestByDai = {};
+    entries.forEach(e => {
+      const key = e.nama+'|'+e.lokasi;
+      if (!latestByDai[key] || e.createdAt > latestByDai[key].createdAt) latestByDai[key] = e;
+    });
+    const latestRows = Object.values(latestByDai);
+
+    // Profil wilayah binaan (akumulasi dari laporan terbaru tiap Dai)
+    const sum = key => latestRows.reduce((s,e)=>s+(Number(e[key])||0),0);
+    const totalMasjid = sum('masjidBinaan');
+    const totalMajelis = sum('majelisTaklimBinaan');
+    const totalMuslim = sum('pendudukMuslim');
+    const totalNonMuslim = sum('pendudukNonMuslim');
+    const totalMuallaf = sum('pendudukDiislamkan');
+
+    $('profileCards').innerHTML = `
+      <div class="stat"><div class="num">${totalMasjid}</div><div class="lbl">Masjid Binaan</div></div>
+      <div class="stat"><div class="num">${totalMajelis}</div><div class="lbl">Majelis Taklim Binaan</div></div>
+      <div class="stat"><div class="num">${totalMuslim.toLocaleString('id-ID')}</div><div class="lbl">Penduduk Muslim</div></div>
+      <div class="stat"><div class="num">${totalNonMuslim.toLocaleString('id-ID')}</div><div class="lbl">Penduduk Non-Muslim</div></div>
+      <div class="stat" style="grid-column:1/-1;"><div class="num" style="color:var(--good)">${totalMuallaf.toLocaleString('id-ID')}</div><div class="lbl">Penduduk Berhasil Diislamkan (kumulatif)</div></div>
+    `;
+
+    // Kemampuan membaca Al-Qur'an (agregasi)
+    const q = { belum:0, dasar:0, lancar:0, tajwid:0 };
+    latestRows.forEach(e => { if (e.quran) { q.belum+=e.quran.belum||0; q.dasar+=e.quran.dasar||0; q.lancar+=e.quran.lancar||0; q.tajwid+=e.quran.tajwid||0; } });
+    const qTotal = q.belum+q.dasar+q.lancar+q.tajwid;
+    const qLabels = [['belum','Belum Bisa'],['dasar','Tahap Dasar/Iqro'],['lancar','Lancar'],['tajwid','Lancar & Tajwid']];
+    $('quranBars').innerHTML = qTotal===0 ? '<p class="empty">Belum ada data.</p>' : qLabels.map(([k,lbl]) => {
+      const pct = Math.round(q[k]/qTotal*100);
+      return `<div class="qbar-row"><span class="lbl2">${lbl}</span><div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div><span class="val">${q[k]}</span></div>`;
+    }).join('');
+
+    // Kategori jama'ah (agregasi, gabung nama kategori yang sama)
+    const jTotals = {};
+    latestRows.forEach(e => (e.jamaah||[]).forEach(j => { jTotals[j.kategori] = (jTotals[j.kategori]||0) + (Number(j.jumlah)||0); }));
+    const jEntries = Object.entries(jTotals).sort((a,b)=>b[1]-a[1]);
+    const jMax = jEntries.length ? jEntries[0][1] : 0;
+    $('jamaahBars').innerHTML = !jEntries.length ? '<p class="empty">Belum ada data.</p>' : jEntries.map(([lbl,val]) => {
+      const pct = jMax>0 ? Math.round(val/jMax*100) : 0;
+      return `<div class="qbar-row"><span class="lbl2">${escapeHtml(lbl)}</span><div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div><span class="val">${val}</span></div>`;
+    }).join('');
+
+    $('statCards').innerHTML = `
+      <div class="stat"><div class="num">${daiSet.size}</div><div class="lbl">Dai Melapor</div></div>
+      <div class="stat"><div class="num">${totalRealisasi}/${totalRencana}</div><div class="lbl">Kegiatan Bulan Ini</div></div>
+      <div class="stat"><div class="num">${capaian}%</div><div class="lbl">Capaian Rencana</div></div>
+      <div class="stat"><div class="num" style="color:${kendalaTerbuka.length? 'var(--bad)':'var(--good)'}">${kendalaTerbuka.length}</div><div class="lbl">Kendala Terbuka</div></div>
+    `;
+
+    // kendala list
+    if (!kendalaTerbuka.length) {
+      $('kendalaList').innerHTML = '<p class="empty">Tidak ada kendala terbuka saat ini. ✅</p>';
+    } else {
+      $('kendalaList').innerHTML = kendalaTerbuka.slice(0,10).map(e => `
+        <div class="kendala-item">
+          <strong>${escapeHtml(e.nama)}</strong> (${escapeHtml(e.lokasi)}) — ${escapeHtml(e.kategori)}
+          <div>${escapeHtml(e.deskripsi||'-')}</div>
+          <div class="meta">Lapor: ${e.tanggal} · Status: ${statusBadge(e.statusTindakLanjut)}</div>
+        </div>
+      `).join('');
+    }
+
+    const rows = latestRows.slice().sort((a,b)=>b.createdAt-a.createdAt);
+    rows.forEach(e => {
+      const pct = e.rencana>0 ? Math.min(100, Math.round(e.realisasi/e.rencana*100)) : 0;
+      const kendalaBadge = (e.kategori && e.kategori!=='Tidak ada')
+        ? (e.statusTindakLanjut==='Selesai' ? '<span class="badge closed">Selesai</span>' : '<span class="badge open">'+escapeHtml(e.kategori)+'</span>')
+        : '<span class="badge closed">Aman</span>';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${escapeHtml(e.nama)}</td>
+        <td>${escapeHtml(e.lokasi)}</td>
+        <td>${e.tanggal}</td>
+        <td style="min-width:90px;"><div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${e.realisasi}/${e.rencana} (${pct}%)</div></td>
+        <td>${kendalaBadge}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function statusBadge(s){
+    if (s==='Selesai') return '<span class="badge closed">Selesai</span>';
+    if (s==='Proses') return '<span class="badge progress">Proses</span>';
+    return '<span class="badge open">Belum</span>';
+  }
+  function escapeHtml(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+})();
+</script>
+</body>
+</html>
